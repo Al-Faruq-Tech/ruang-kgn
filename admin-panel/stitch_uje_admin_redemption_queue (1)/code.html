@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Redemption Queue - UJE Reading Admin</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#d06d11",
+                "background-light": "#f8f7f6",
+                "background-dark": "#221910", // Coffee dark base
+                "surface-dark": "#2d241b", // Slightly lighter for cards if needed without glass
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(45, 36, 27, 0.4); /* Coffee tint transparent */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-panel-heavy {
+            background: rgba(45, 36, 27, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Scrollbar styling for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221910; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #393028; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d06d11; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SIDEBAR -->
+<aside class="w-64 flex-shrink-0 border-r border-white/10 hidden md:flex flex-col bg-[#1c1611]">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shadow-lg border border-primary/30" data-alt="UJE Reading App Logo - Coffee Cup with Book" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAI_SwmGw1T9hSTnLsv888OPutYQ62xox2wDQF-y1L-GW5P-rxnRcFxio_iRwigaeP6zrbqT7aEHxeALaV6Bmc0zzW4koTiVfCwJtuJSaZXQ5K8FmrqsIg_oF_gA4EeMoeXgNrRYGDfAOFGccmXF1YE1BN5poW3lblig1wuhrZtf-wh8A4jsnTbIJ0MZA7B4co3SGg2UhVeZbjGrM8oyRNuqYmasnTwAf7yNEh-iYHoFcdDtuXHlbxZJnALsgffR8GFEvTx15n3C4A");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-none tracking-wide">UJE Reading</h1>
+<p class="text-white/50 text-xs font-normal mt-1">Admin Panel</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 py-2 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-white/50 group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-white/50 group-hover:text-primary transition-colors">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-white/50 group-hover:text-primary transition-colors">menu_book</span>
+<span class="text-sm font-medium">Content Management</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/15 text-primary border border-primary/20" href="#">
+<span class="material-symbols-outlined fill-1">monetization_on</span>
+<span class="text-sm font-medium">Economy Management</span>
+</a>
+<div class="pl-11 pr-3 py-1 space-y-1">
+<a class="block text-sm text-primary font-medium" href="#">Redemption Queue</a>
+<a class="block text-sm text-white/50 hover:text-white transition-colors" href="#">Points Config</a>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-white/50 group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-white/50 group-hover:text-primary transition-colors">description</span>
+<span class="text-sm font-medium">Logs</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/10">
+<button class="flex items-center gap-3 px-3 py-2 w-full rounded-lg hover:bg-red-500/10 text-white/70 hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="flex-1 flex flex-col min-w-0 bg-[url('https://images.unsplash.com/photo-1544256718-3bcf237f3974?q=80&amp;w=2560&amp;auto=format&amp;fit=crop')] bg-cover bg-center bg-fixed relative">
+<!-- Background Overlay to darken image for text readability -->
+<div class="absolute inset-0 bg-background-dark/90 pointer-events-none"></div>
+<div class="relative flex flex-col h-full z-10">
+<!-- TOP NAVBAR -->
+<header class="h-16 glass-panel-heavy flex items-center justify-between px-8 flex-shrink-0 z-20">
+<div class="flex items-center gap-4">
+<h2 class="text-white text-xl font-bold tracking-tight">Redemption Queue</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-2">
+<button class="relative p-2 rounded-lg text-white/70 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-[#1c1611]"></span>
+</button>
+<button class="p-2 rounded-lg text-white/70 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-white/10">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-medium text-white">Admin User</p>
+<p class="text-xs text-white/50">Super Admin</p>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 ring-2 ring-white/10" data-alt="Admin User Profile Picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_syq-g3aQruM-SrSKsSPVixnY6Pb0DioGhjRepLANzpBtSqzldDWUW2Cy4uxEfBWKx5KVTZozPOMiVaOaw21BatWPDNP0Q9BCauXBSyb5_8t-Pzt9MXeIU6A9gHuClxWXSdEc785_6Ao8KHHwjI7dkoKrU4Wldme64Lv_HWMsyOMUgkdFsjCci6mujlWcQZKmC_EP2-ySEUYj9_LCMT-dsWpBidfC8f4llD19LWfX-hdimLsc0sHODxcsd6Jh5n0bYSKKubVOCwc");'></div>
+</div>
+</div>
+</header>
+<!-- SCROLLABLE CONTENT -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-7xl mx-auto space-y-6">
+<!-- BREADCRUMBS -->
+<div class="flex items-center text-sm text-white/50">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px] mx-2">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Economy</a>
+<span class="material-symbols-outlined text-[16px] mx-2">chevron_right</span>
+<span class="text-white font-medium">Redemptions</span>
+</div>
+<!-- STATS ROW -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stat 1 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col gap-1 hover:border-primary/30 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<p class="text-white/70 text-sm font-medium">Total Pending</p>
+<span class="material-symbols-outlined text-yellow-500 bg-yellow-500/10 p-1 rounded">hourglass_top</span>
+</div>
+<div class="flex items-end gap-3">
+<p class="text-3xl font-bold text-white">14</p>
+<span class="text-sm font-medium text-green-500 mb-1">+2 today</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col gap-1 hover:border-primary/30 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<p class="text-white/70 text-sm font-medium">Processed Today</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded">check_circle</span>
+</div>
+<div class="flex items-end gap-3">
+<p class="text-3xl font-bold text-white">5</p>
+<span class="text-sm font-medium text-green-500 mb-1">+1 since last hour</span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col gap-1 hover:border-primary/30 transition-colors">
+<div class="flex items-center justify-between mb-2">
+<p class="text-white/70 text-sm font-medium">Points Redeemed</p>
+<span class="material-symbols-outlined text-purple-400 bg-purple-400/10 p-1 rounded">loyalty</span>
+</div>
+<div class="flex items-end gap-3">
+<p class="text-3xl font-bold text-white">7,500</p>
+<span class="text-sm font-medium text-green-500 mb-1">+12% vs avg</span>
+</div>
+</div>
+</div>
+<!-- MAIN TABLE SECTION -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col">
+<!-- TOOLBAR -->
+<div class="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+<!-- Search & Filters -->
+<div class="flex items-center gap-3 flex-1 min-w-[280px]">
+<div class="relative flex-1 max-w-md">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 material-symbols-outlined text-[20px]">search</span>
+<input class="w-full bg-black/20 text-white text-sm rounded-lg border border-white/10 pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 placeholder:text-white/30 transition-all" placeholder="Search by user or reward..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-black/20 hover:bg-black/40 border border-white/10 rounded-lg text-white/80 text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Filter</span>
+</button>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-bold rounded-lg shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- TABLE -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white/5 border-b border-white/10 text-xs uppercase tracking-wider text-white/50 font-semibold">
+<th class="p-4 w-12 text-center">
+<input class="rounded border-white/20 bg-transparent checked:bg-primary focus:ring-primary/50 text-primary" type="checkbox"/>
+</th>
+<th class="p-4">User</th>
+<th class="p-4">Reward Item</th>
+<th class="p-4">Points</th>
+<th class="p-4">Date Requested</th>
+<th class="p-4">Status</th>
+<th class="p-4 w-12"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 text-sm">
+<!-- Row 1: Processing -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-white/20 bg-transparent checked:bg-primary focus:ring-primary/50 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center ring-1 ring-white/10" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcwDfduVsifG_TDMOzMmohS1__Gj6IsCW7bieQFhygSN5G_5UDbKDUKvvD95nj50OUSkvjNGCzgjhv0uc82dKcpkSFpYJIkTI5KMIkUm7Wxt4chGSPIsQOXezA2CKfzEghYsAWrhievred54rRmCJ5ymAO8ssXpLDEtN9RSwmQBvJe0zf5yqnfSzfh3pMzpFlHwOtcpETPgT7_N_yRCXo7_1FrUKldl081q8mvXxWnHYzFqbDD4YAYlcr7FF2v_XVWA5vG4OOeqn4");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">Jane Cooper</span>
+<span class="text-xs text-white/40">jane.cooper@example.com</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-14 rounded bg-cover bg-center ring-1 ring-white/10" data-alt="Bookstore Voucher Image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1038OEiCEjlzUXPMcmslDDFDWyt8Hmq4WYuQhRyxJClXto-8Cf48psHfBMsPkP_vmEcWtIipRWzRobUqQZ1NB2VukFVhevPeJrl1TtllgEAQm7NefzMe_c6C2tK4JrCDRPBKAvTY5PqT5HDdupp6PJKlrV9g9I1XchL5RXoi9sz5RM2_mfIXvNW7blu6lNAI_vMjN5FXXQIzzPhmMmp0MzAABJtLDSqwDVZDyEfFaRp83t1yVMYrBE4vZYmzdHt7O4u6iumcZa4s");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">$10 Book Voucher</span>
+<span class="text-xs text-white/40">Digital Code</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="font-bold text-white tracking-tight">1,500</span>
+</td>
+<td class="p-4 text-white/70">Oct 24, 2023 <span class="text-white/30 text-xs ml-1">10:42 AM</span></td>
+<td class="p-4">
+<div class="relative inline-block text-left group/dropdown">
+<button class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary/15 text-primary border border-primary/20 hover:bg-primary/20 transition-colors w-32">
+<span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-primary animate-pulse"></span>Processing</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</td>
+<td class="p-4">
+<button class="p-1 rounded-md text-white/30 hover:text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Pending -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-white/20 bg-transparent checked:bg-primary focus:ring-primary/50 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center ring-1 ring-white/10" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBT6kly7Ee2gHRlxukisP_bx1OAlYwRB4i5A6HAgg0JMyqYdjFvpM-AKfFCxFa3IphXZkTZRttcJ8J-lm-jEqlM47g1A3MRRrmvs6d0OhMOMDI6HHHrn4FmPk9qJaVdvPSbGlFTh5FkNDsajVtusv5VCENffmFJc8UggK5fujc-DWxQ6E15-z6KNlWfqkHQAJG1l0TrXYmfRO4oPcLyMAGrCaaq0ycswKzpeu15sZ4CkW2KGoTevI2KxAxSt-KmQSzTI9w-CqZ-foc");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">Robert Fox</span>
+<span class="text-xs text-white/40">robert.fox@example.com</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-14 rounded bg-cover bg-center ring-1 ring-white/10" data-alt="Coffee Mug Reward" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyUXpU53SicrLuFSuAUqhenJGoXloCR3J2mcpij1RTVzdqFpnt4ZllDQkI2H_w_pj59yaGzZ7c1-ekoBMPA0C6fg1njnWGg_gvFojWjY9N0Fm5bm2dm5LjlJB1FvaZjFn11Ioma50qP_K-kHSjK3_bvXjWC0YeOKwaVdq7LamjlVJg8nwThO26H3zxiY60xCfReJ_t9R4sQTIXHRHJZ4Iy5YyiINuV8hn4jxJZ_Tlaz9GSZGeBASkTsq9_xMiLPLeTRqEOHa9orVo");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">UJE Ceramic Mug</span>
+<span class="text-xs text-white/40">Physical Item</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="font-bold text-white tracking-tight">2,200</span>
+</td>
+<td class="p-4 text-white/70">Oct 24, 2023 <span class="text-white/30 text-xs ml-1">09:15 AM</span></td>
+<td class="p-4">
+<div class="relative inline-block text-left">
+<button class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 hover:bg-yellow-500/20 transition-colors w-32">
+<span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-yellow-500"></span>Pending</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</td>
+<td class="p-4">
+<button class="p-1 rounded-md text-white/30 hover:text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Shipped -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-white/20 bg-transparent checked:bg-primary focus:ring-primary/50 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center ring-1 ring-white/10" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA7scSiTGVXfno_0W1u47ktsbZG_n9glUjVBt4RLCkQWsHKOZLGfTHGJK6aQEOxRmjArvCI0KDS66AMlEvVbzIO0CxW9PVcmndZhAhdeTsvPs9tTfyl_zZEWXnCzrNgOfWCEGSZuKgppYVSmYt5BPIBidxxyHmOeBOCVfq_33SpF_boLQelyuHnRMrSATphBkojbttmYmsoPnzLujjoG-_Am-oxbRR4utaWfa-TOO1PQJZu986HKS4GNPW1Bn-bVw7Aca96m_olJ4k");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">Cody Fisher</span>
+<span class="text-xs text-white/40">cody.fisher@example.com</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-14 rounded bg-cover bg-center ring-1 ring-white/10" data-alt="Tote Bag Reward" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDR_HscO4oJihTTq5OfC8pB83Ck7TuPPGU3lZ_QUN3Nk8c6ViwnTh-2orDJND0GPKmBjGFioBQrIYK-M6bih5NZgmhlYB2QY0YFC7LIrmhHNvw0sNTlnmdFW0mNwWBEFrtm_k-T5tjWq6BCH-XgDHhIXQa0Y8aol8td-a3bl238wMTrIqzM5iO9KBdt50gCvff4IBq0dedB71xd4inIOBvhWLk-Uix3PRMWUBYDbGlkJDBigbzwXjeo4O1EzJh_emlFWJCwAqWKa1k");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">Reading Tote Bag</span>
+<span class="text-xs text-white/40">Physical Item</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="font-bold text-white tracking-tight">3,000</span>
+</td>
+<td class="p-4 text-white/70">Oct 23, 2023 <span class="text-white/30 text-xs ml-1">04:30 PM</span></td>
+<td class="p-4">
+<div class="relative inline-block text-left">
+<button class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 hover:bg-blue-500/20 transition-colors w-32">
+<span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-blue-400"></span>Shipped</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</td>
+<td class="p-4">
+<button class="p-1 rounded-md text-white/30 hover:text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Completed -->
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="p-4 text-center">
+<input class="rounded border-white/20 bg-transparent checked:bg-primary focus:ring-primary/50 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center ring-1 ring-white/10" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDC7qpdxn_afbZZkEleZTUQrsD55D3uIHHRQd5CxsrGtOcGEPUYMMbgsIumlxZEWs3UrcxG5nJZRsLuLRvdfWh7O1iQt1T-KaiAP3We5CB4h-zced_l3lKaxx51xe7NQRa-9n7TVecQOAb9DTVCY3IdPKwK8qzhsx-fYEMhuCSwg7MJEIjU76ehr70sH2cZWI-WDetEEJNTWwcvV9XSswRYycVcwXcr3XpsazqqIv5-ugYjepLF0bgbJXud_gd3ZOIInuQ3tNK2P9k");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">Esther Howard</span>
+<span class="text-xs text-white/40">esther.howard@example.com</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-14 rounded bg-cover bg-center ring-1 ring-white/10" data-alt="Discount Code Reward" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDai4Qs49bKFm4oedDa-edsHIBl-4KZNeG-jQBSAtgh6PyGN56ffUwqxvfySN2qrtJBnB3sR4pHvWSF7JwGWmr1jujGWWBWfVjPiLEM7rlMHWuGEHqnLskHR5j7riTDWvFYLPGTTUyptIM9wZEXgVtMKx_A1lxto9F5-MVsMOlH9Er4ugo-tnN6Qh90a0dw7XDcL-qtG6TqPPvRmVTloViIp8fCjpolLC0Yq_AhY3IgJ1zk-uUgE0izxhCAImKCwVdct8cGvh0vE-0");'></div>
+<div class="flex flex-col">
+<span class="font-medium text-white">20% Off Coupon</span>
+<span class="text-xs text-white/40">Digital Code</span>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="font-bold text-white tracking-tight">500</span>
+</td>
+<td class="p-4 text-white/70">Oct 23, 2023 <span class="text-white/30 text-xs ml-1">02:15 PM</span></td>
+<td class="p-4">
+<div class="relative inline-block text-left">
+<button class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-green-500/10 text-green-400 border border-green-500/20 hover:bg-green-500/20 transition-colors w-32">
+<span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-green-400"></span>Completed</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</td>
+<td class="p-4">
+<button class="p-1 rounded-md text-white/30 hover:text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- PAGINATION -->
+<div class="p-4 border-t border-white/10 flex items-center justify-between text-sm">
+<span class="text-white/40">Showing <span class="text-white font-medium">1-4</span> of <span class="text-white font-medium">14</span> items</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded-md border border-white/10 text-white/40 hover:text-white hover:bg-white/5 disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 rounded-md border border-white/10 bg-primary/20 text-primary border-primary/20 font-medium">1</button>
+<button class="px-3 py-1 rounded-md border border-white/10 text-white/70 hover:text-white hover:bg-white/5 transition-colors">2</button>
+<button class="px-3 py-1 rounded-md border border-white/10 text-white/70 hover:text-white hover:bg-white/5 transition-colors">3</button>
+<button class="px-3 py-1 rounded-md border border-white/10 text-white/70 hover:text-white hover:bg-white/5 transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

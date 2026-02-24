@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quest Configurator - UJE Admin</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d06d11",
+                        "primary-hover": "#b05d0e",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910", // Deep coffee brown
+                        "surface-dark": "#2c241b", // Slightly lighter coffee for cards
+                        "surface-glass": "rgba(44, 36, 27, 0.7)", // Glassmorphism base
+                        "border-glass": "rgba(255, 255, 255, 0.08)",
+                        "text-muted": "#b9aa9d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Glassmorphism utility class */
+        .glass-panel {
+            background: var(--tw-colors-surface-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221910; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #393028; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d06d11; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300 antialiased overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="w-64 h-full hidden md:flex flex-col border-r border-border-glass bg-[#181411] dark:bg-[#181411] z-20 shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-full bg-gradient-to-br from-primary to-orange-900 flex items-center justify-center text-white font-bold text-xl shadow-lg">U</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold tracking-tight">UJE Admin</h1>
+<p class="text-text-muted text-xs">Super Admin</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 py-2 flex flex-col gap-2">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-text-muted hover:text-white hover:bg-white/5 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<!-- Users -->
+<a class="flex items-center gap-3 px-4 py-3 text-text-muted hover:text-white hover:bg-white/5 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<!-- Content -->
+<a class="flex items-center gap-3 px-4 py-3 text-text-muted hover:text-white hover:bg-white/5 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">article</span>
+<span class="text-sm font-medium">Content</span>
+</a>
+<!-- Gamification Section -->
+<div class="flex flex-col mt-2">
+<div class="px-4 py-2 text-xs font-semibold text-text-muted uppercase tracking-wider">Gamification</div>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-r-2 border-primary rounded-l-lg transition-all" href="#">
+<span class="material-symbols-outlined fill-1">trophy</span>
+<span class="text-sm font-medium">Quest Configurator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-muted hover:text-white hover:bg-white/5 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">military_tech</span>
+<span class="text-sm font-medium">Badges</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-muted hover:text-white hover:bg-white/5 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">leaderboard</span>
+<span class="text-sm font-medium">Leaderboards</span>
+</a>
+</div>
+<!-- Settings -->
+<div class="mt-auto pt-4 border-t border-white/5">
+<a class="flex items-center gap-3 px-4 py-3 text-text-muted hover:text-white hover:bg-white/5 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</div>
+</nav>
+<!-- User Profile Stub -->
+<div class="p-4 border-t border-white/5">
+<div class="flex items-center gap-3 px-2 py-2 rounded-lg bg-surface-dark/50 border border-white/5">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 shrink-0" data-alt="Admin user avatar showing a smiling face" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAauiii8cKNhMtcd8d2cno22aPKmwUN4XFZJQ8rB6UgWeDcnnENA12ybVhBQKUvzMhsS5lZe8Snt1mlGs6BvJ_wfiJFyAO-9xnQAa3VZsX6a6VUCrNn5z6YQ-TytkT146hU3QFFnJJTO0Tno6XAwG1YfbFwwJDGaUJFLmMxjwlAuKboc7q6g4y3yxYvfOFi9ehhaH1wt1F3wiOXCsTNU7eFw4G9RATePk9khk3qSA_2k83VOWZ2RC8nubB5I0V7cMlF_E9Oob0Sp90");'></div>
+<div class="flex flex-col min-w-0">
+<p class="text-white text-sm font-medium truncate">Alex Admin</p>
+<p class="text-text-muted text-xs truncate">alex@uje-app.com</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=2564&amp;auto=format&amp;fit=crop')] bg-cover bg-center relative">
+<!-- Dark Overlay for Readability -->
+<div class="absolute inset-0 bg-background-dark/95 z-0 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col h-full overflow-y-auto">
+<!-- Header & Breadcrumbs -->
+<header class="px-8 py-6 w-full max-w-7xl mx-auto flex flex-col gap-1 shrink-0">
+<div class="flex items-center gap-2 text-sm text-text-muted mb-2">
+<span>Gamification</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-medium">Quest Configurator</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-black text-white tracking-tight">Quest Configurator</h2>
+<p class="text-text-muted mt-1">Create and manage daily challenges and user rewards.</p>
+</div>
+<button class="md:hidden p-2 text-white bg-surface-dark rounded-lg">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Content Container -->
+<div class="flex-1 px-8 pb-8 w-full max-w-7xl mx-auto flex flex-col gap-6">
+<!-- Form Section (Glass Panel) -->
+<section class="glass-panel rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+<div class="flex items-center gap-2 mb-6 border-b border-white/10 pb-4">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+<h3 class="text-lg font-bold text-white">Create New Quest</h3>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Left Column: Primary Details -->
+<div class="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Title -->
+<div class="md:col-span-2 space-y-2">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Quest Title</label>
+<input class="w-full bg-[#393028]/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all" placeholder="e.g. Weekend Warrior Reader" type="text"/>
+</div>
+<!-- Description -->
+<div class="md:col-span-2 space-y-2">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Description</label>
+<textarea class="w-full bg-[#393028]/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-text-muted/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none" placeholder="Briefly describe the quest for the user..." rows="2"></textarea>
+</div>
+<!-- Quest Type -->
+<div class="space-y-2">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Quest Type</label>
+<div class="relative">
+<select class="w-full bg-[#393028]/50 border border-white/10 rounded-lg px-4 py-3 text-white appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+<option>Daily</option>
+<option>Weekly</option>
+<option>Monthly</option>
+<option>Special Event</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-text-muted pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Action Type -->
+<div class="space-y-2">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Action Type</label>
+<div class="relative">
+<select class="w-full bg-[#393028]/50 border border-white/10 rounded-lg px-4 py-3 text-white appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+<option>Read Article</option>
+<option>Login Streak</option>
+<option>Share Content</option>
+<option>Complete Quiz</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-text-muted pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Settings & Logic -->
+<div class="md:col-span-4 flex flex-col gap-5 bg-white/5 p-5 rounded-xl border border-white/5">
+<!-- Logic Group -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Target</label>
+<input class="w-full bg-[#393028] border-none rounded-lg px-3 py-2 text-white focus:ring-1 focus:ring-primary text-center font-mono" min="1" type="number" value="1"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Expires At</label>
+<input class="w-full bg-[#393028] border-none rounded-lg px-3 py-2 text-white focus:ring-1 focus:ring-primary text-xs" type="date"/>
+</div>
+</div>
+<!-- Reward Group -->
+<div class="space-y-2 pt-2 border-t border-white/10">
+<label class="text-xs font-semibold text-text-muted uppercase tracking-wider">Reward</label>
+<div class="flex gap-2">
+<input class="w-1/3 bg-[#393028] border-none rounded-lg px-3 py-2 text-white focus:ring-1 focus:ring-primary text-center" placeholder="Amt" type="number"/>
+<div class="relative w-2/3">
+<select class="w-full bg-[#393028] border-none rounded-lg px-3 py-2 text-white appearance-none focus:ring-1 focus:ring-primary">
+<option>XP Points</option>
+<option>Gold Coins</option>
+<option>Badge</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-text-muted text-sm pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Toggle Active -->
+<div class="flex items-center justify-between pt-2 border-t border-white/10 mt-auto">
+<span class="text-sm font-medium text-white">Active Status</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="md:col-span-12 flex justify-end gap-3 pt-2">
+<button class="px-6 py-2.5 rounded-lg border border-white/10 text-white hover:bg-white/5 transition-colors text-sm font-medium" type="button">Cancel</button>
+<button class="px-6 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white shadow-lg shadow-primary/20 transition-all text-sm font-medium flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg">save</span>
+                                Save Quest
+                            </button>
+</div>
+</form>
+</section>
+<!-- List Section (Glass Panel) -->
+<section class="flex flex-col flex-1 min-h-[400px]">
+<!-- Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+<h3 class="text-lg font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">list_alt</span>
+                            Existing Quests
+                        </h3>
+<div class="flex gap-3">
+<div class="relative group">
+<input class="bg-[#2c241b] border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search quests..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-text-muted group-focus-within:text-primary transition-colors text-lg">search</span>
+</div>
+<button class="bg-[#2c241b] hover:bg-[#3a3025] border border-white/10 text-white p-2 rounded-lg transition-colors" title="Filter">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="glass-panel rounded-xl overflow-hidden flex-1 flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white/5 border-b border-white/10 text-xs uppercase tracking-wider text-text-muted font-semibold">
+<th class="px-6 py-4">Type</th>
+<th class="px-6 py-4">Quest Details</th>
+<th class="px-6 py-4 text-center">Target</th>
+<th class="px-6 py-4">Reward</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<!-- Row 1 -->
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-lg bg-blue-500/20 text-blue-400">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+</div>
+<span class="text-sm font-medium text-white">Daily</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Morning Reader</span>
+<span class="text-xs text-text-muted">Read Article • Exp: 2024-12-31</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="px-2.5 py-1 rounded-md bg-[#393028] text-white text-xs font-mono font-medium">3</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-primary font-bold text-sm">
+<span>+50</span>
+<span class="text-xs font-normal text-text-muted ml-1">XP</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+<span class="size-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white/10 rounded-md text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 hover:bg-red-500/10 rounded-md text-text-muted hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-lg bg-purple-500/20 text-purple-400">
+<span class="material-symbols-outlined text-lg">date_range</span>
+</div>
+<span class="text-sm font-medium text-white">Weekly</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Login Streak Master</span>
+<span class="text-xs text-text-muted">Login Streak • No Expiry</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="px-2.5 py-1 rounded-md bg-[#393028] text-white text-xs font-mono font-medium">7</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-yellow-500 font-bold text-sm">
+<span>100</span>
+<span class="text-xs font-normal text-text-muted ml-1">Coins</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+<span class="size-1.5 rounded-full bg-emerald-400"></span>
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white/10 rounded-md text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 hover:bg-red-500/10 rounded-md text-text-muted hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-lg bg-orange-500/20 text-orange-400">
+<span class="material-symbols-outlined text-lg">star</span>
+</div>
+<span class="text-sm font-medium text-white">Event</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Summer Read-a-thon</span>
+<span class="text-xs text-text-muted">Read Article • Exp: 2023-08-31</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="px-2.5 py-1 rounded-md bg-[#393028] text-white text-xs font-mono font-medium">20</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-primary font-bold text-sm">
+<span>500</span>
+<span class="text-xs font-normal text-text-muted ml-1">XP</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-500/10 text-gray-400 border border-gray-500/20">
+<span class="size-1.5 rounded-full bg-gray-400"></span>
+                                                Inactive
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-white/10 rounded-md text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 hover:bg-red-500/10 rounded-md text-text-muted hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="border-t border-white/5 px-6 py-4 flex items-center justify-between mt-auto bg-white/[0.02]">
+<p class="text-xs text-text-muted">Showing <span class="font-medium text-white">1</span> to <span class="font-medium text-white">3</span> of <span class="font-medium text-white">12</span> results</p>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-text-muted hover:text-white hover:bg-white/5 disabled:opacity-50 disabled:cursor-not-allowed">Previous</button>
+<button class="px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-text-muted hover:text-white hover:bg-white/5">Next</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

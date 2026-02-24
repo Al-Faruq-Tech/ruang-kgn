@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Coin Packages Management - UJE Reading Admin</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d06d11",
+                        "primary-hover": "#e87a15",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-dark": "#2c2219",
+                        "border-coffee": "#4a3b32",
+                        "text-secondary": "#b9aa9d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221910; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a3b32; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d06d11; 
+        }
+        
+        .glass-panel {
+            background: rgba(44, 34, 25, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(30, 24, 18, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(84, 71, 59, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 flex-shrink-0 border-r border-border-coffee bg-[#181411] flex flex-col justify-between p-4 hidden md:flex">
+<div class="flex flex-col gap-6">
+<!-- User Profile -->
+<div class="flex gap-3 items-center px-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-primary/30" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCsakxtF1sfeO99dYrUbcU7WkCX30YiYBefqRuI2jms-Aa6M_HkfN65Qa5xGdvj_JohiRUgcwA57puwJqxPkRVFVZG3dw_GX_ILRFw9tiW9sKIlWTrtUX9WS1GOJ7z7MDw1rhScNtouxKpYoLZNgWxjr6RVir9otacwWW_rSKdd-6gHvf5VxUHeIcZ68EElRdZbkgEtgHDDNj6CHl41BhrW0DqueDjqL1cUd6ydL85lqCQkH8c6yJfjoCsorVTR5PVqbg6ln1lsFp4");'>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">UJE Admin</h1>
+<p class="text-text-secondary text-xs font-normal leading-normal">Super Admin</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors">group</span>
+<p class="text-sm font-medium leading-normal">Users</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-white/5 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors">book</span>
+<p class="text-sm font-medium leading-normal">Stories</p>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 border border-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined fill-current">payments</span>
+<p class="text-sm font-medium leading-normal">Economy</p>
+</a>
+<div class="pl-10 flex flex-col gap-1">
+<a class="text-white text-sm py-1.5 font-medium relative before:absolute before:-left-3 before:top-1/2 before:size-1.5 before:bg-primary before:rounded-full" href="#">Coin Packages</a>
+<a class="text-text-secondary hover:text-white text-sm py-1.5 font-medium" href="#">Transactions</a>
+<a class="text-text-secondary hover:text-white text-sm py-1.5 font-medium" href="#">Settings</a>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-white/5 hover:text-white transition-colors group mt-2" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-white transition-colors">settings</span>
+<p class="text-sm font-medium leading-normal">System</p>
+</a>
+</nav>
+</div>
+<!-- Logout -->
+<button class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary hover:bg-red-500/10 hover:text-red-400 transition-colors w-full">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</button>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 flex flex-col relative overflow-hidden bg-[url('https://images.unsplash.com/photo-1620390165389-c45472740266?q=80&amp;w=2500&amp;auto=format&amp;fit=crop')] bg-cover bg-center">
+<!-- Dark Overlay for Readability -->
+<div class="absolute inset-0 bg-[#221910]/95 backdrop-blur-sm z-0"></div>
+<!-- Content Container -->
+<div class="relative z-10 flex flex-col h-full overflow-hidden">
+<!-- Top Header -->
+<header class="flex items-center justify-between border-b border-border-coffee px-8 py-5 glass-panel">
+<div class="flex items-center gap-4">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">database</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">Coin Packages</h2>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search Bar -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-secondary group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-64 pl-10 pr-3 py-2.5 border border-border-coffee rounded-lg leading-5 bg-[#181411] text-white placeholder-text-secondary focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="Search packages..." type="text"/>
+</div>
+<!-- Notifications -->
+<button class="relative p-2 text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 size-2 bg-primary rounded-full border border-[#181411]"></span>
+</button>
+</div>
+</header>
+<!-- Toolbar & Breadcrumbs -->
+<div class="px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex">
+<ol class="inline-flex items-center space-x-1 md:space-x-3">
+<li class="inline-flex items-center">
+<a class="inline-flex items-center text-sm font-medium text-text-secondary hover:text-white" href="#">
+                                    Economy
+                                </a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-text-secondary text-sm mx-1">chevron_right</span>
+<span class="ml-1 text-sm font-medium text-white md:ml-2">Coin Packages</span>
+</div>
+</li>
+</ol>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<div class="flex bg-[#181411] rounded-lg p-1 border border-border-coffee">
+<button class="px-3 py-1.5 rounded-md bg-surface-dark text-white text-xs font-medium shadow-sm transition-all">All</button>
+<button class="px-3 py-1.5 rounded-md text-text-secondary hover:text-white text-xs font-medium transition-all">Active</button>
+<button class="px-3 py-1.5 rounded-md text-text-secondary hover:text-white text-xs font-medium transition-all">Inactive</button>
+</div>
+<button class="flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary-hover text-white px-5 py-2.5 text-sm font-bold shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Create Package</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Grid Content -->
+<div class="flex-1 overflow-y-auto px-8 pb-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1: Starter -->
+<div class="group glass-card rounded-xl p-5 flex flex-col gap-4 relative transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-lg bg-gradient-to-br from-[#4a3b32] to-[#2c2219] flex items-center justify-center border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-amber-200" style="font-size: 28px;">diamond</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-[#4a3b32] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+<div>
+<h3 class="text-white text-lg font-bold">Starter Pack</h3>
+<p class="text-text-secondary text-xs mt-1">ID: pkg_001_basic</p>
+</div>
+<div class="bg-[#181411]/50 rounded-lg p-3 border border-white/5">
+<div class="flex justify-between items-end mb-1">
+<span class="text-text-secondary text-xs uppercase font-semibold tracking-wider">Coins</span>
+<span class="text-emerald-400 text-xs font-bold">+0 Bonus</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-white">100</span>
+<span class="text-sm text-text-secondary">coins</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between border-t border-white/10">
+<div class="flex flex-col">
+<span class="text-[10px] text-text-secondary uppercase">Price</span>
+<span class="text-xl font-bold text-primary">$1.99</span>
+</div>
+<div class="flex gap-1">
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-white hover:bg-white/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Reader's Choice -->
+<div class="group glass-card rounded-xl p-5 flex flex-col gap-4 relative transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-lg bg-gradient-to-br from-[#4a3b32] to-[#2c2219] flex items-center justify-center border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-amber-300" style="font-size: 28px;">database</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-[#4a3b32] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+<div>
+<h3 class="text-white text-lg font-bold">Reader's Choice</h3>
+<p class="text-text-secondary text-xs mt-1">ID: pkg_002_reader</p>
+</div>
+<div class="bg-[#181411]/50 rounded-lg p-3 border border-white/5">
+<div class="flex justify-between items-end mb-1">
+<span class="text-text-secondary text-xs uppercase font-semibold tracking-wider">Coins</span>
+<span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold border border-primary/20">+50 Bonus</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-white">500</span>
+<span class="text-sm text-text-secondary">coins</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between border-t border-white/10">
+<div class="flex flex-col">
+<span class="text-[10px] text-text-secondary uppercase">Price</span>
+<span class="text-xl font-bold text-primary">$4.99</span>
+</div>
+<div class="flex gap-1">
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-white hover:bg-white/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Bookworm Bundle -->
+<div class="group glass-card rounded-xl p-5 flex flex-col gap-4 relative transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1">
+<!-- Inactive Overlay visual effect (optional, not applied here to keep readable) -->
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-lg bg-gradient-to-br from-[#4a3b32] to-[#2c2219] flex items-center justify-center border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-amber-400" style="font-size: 28px;">stacks</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-[#4a3b32] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+<div class="opacity-75">
+<h3 class="text-white text-lg font-bold">Bookworm Bundle</h3>
+<p class="text-text-secondary text-xs mt-1">ID: pkg_003_bookworm</p>
+</div>
+<div class="bg-[#181411]/50 rounded-lg p-3 border border-white/5 opacity-75">
+<div class="flex justify-between items-end mb-1">
+<span class="text-text-secondary text-xs uppercase font-semibold tracking-wider">Coins</span>
+<span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold border border-primary/20">+150 Bonus</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-white">1200</span>
+<span class="text-sm text-text-secondary">coins</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between border-t border-white/10 opacity-75">
+<div class="flex flex-col">
+<span class="text-[10px] text-text-secondary uppercase">Price</span>
+<span class="text-xl font-bold text-primary">$9.99</span>
+</div>
+<div class="flex gap-1">
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-white hover:bg-white/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Ultimate Library -->
+<div class="group glass-card rounded-xl p-5 flex flex-col gap-4 relative transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-lg bg-gradient-to-br from-[#4a3b32] to-[#2c2219] flex items-center justify-center border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-amber-500" style="font-size: 28px;">diamond</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-[#4a3b32] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+<div>
+<h3 class="text-white text-lg font-bold">Ultimate Library</h3>
+<p class="text-text-secondary text-xs mt-1">ID: pkg_004_ultimate</p>
+</div>
+<div class="bg-[#181411]/50 rounded-lg p-3 border border-white/5">
+<div class="flex justify-between items-end mb-1">
+<span class="text-text-secondary text-xs uppercase font-semibold tracking-wider">Coins</span>
+<span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold border border-primary/20">+400 Bonus</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-white">2500</span>
+<span class="text-sm text-text-secondary">coins</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between border-t border-white/10">
+<div class="flex flex-col">
+<span class="text-[10px] text-text-secondary uppercase">Price</span>
+<span class="text-xl font-bold text-primary">$19.99</span>
+</div>
+<div class="flex gap-1">
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-white hover:bg-white/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Mega Vault -->
+<div class="group glass-card rounded-xl p-5 flex flex-col gap-4 relative transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1">
+<div class="flex justify-between items-start">
+<div class="size-12 rounded-lg bg-gradient-to-br from-[#4a3b32] to-[#2c2219] flex items-center justify-center border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-amber-600" style="font-size: 28px;">savings</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-[#4a3b32] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-600"></div>
+</label>
+</div>
+<div>
+<h3 class="text-white text-lg font-bold">Mega Vault</h3>
+<p class="text-text-secondary text-xs mt-1">ID: pkg_005_vault</p>
+</div>
+<div class="bg-[#181411]/50 rounded-lg p-3 border border-white/5">
+<div class="flex justify-between items-end mb-1">
+<span class="text-text-secondary text-xs uppercase font-semibold tracking-wider">Coins</span>
+<span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold border border-primary/20">+1000 Bonus</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black text-white">5000</span>
+<span class="text-sm text-text-secondary">coins</span>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between border-t border-white/10">
+<div class="flex flex-col">
+<span class="text-[10px] text-text-secondary uppercase">Price</span>
+<span class="text-xl font-bold text-primary">$39.99</span>
+</div>
+<div class="flex gap-1">
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-white hover:bg-white/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="size-8 rounded-lg flex items-center justify-center text-text-secondary hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6: Add New Placeholder -->
+<button class="group glass-card rounded-xl p-5 flex flex-col items-center justify-center gap-4 relative transition-all duration-300 hover:border-primary border-dashed border-2 border-border-coffee">
+<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">add</span>
+</div>
+<span class="text-text-secondary font-medium group-hover:text-primary transition-colors">Create New Package</span>
+</button>
+</div>
+<!-- Pagination / Footer Info -->
+<div class="mt-8 flex items-center justify-between border-t border-border-coffee pt-6 text-sm text-text-secondary">
+<p>Showing <span class="text-white font-semibold">1</span> to <span class="text-white font-semibold">5</span> of <span class="text-white font-semibold">12</span> results</p>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg bg-[#2c2219] border border-border-coffee hover:bg-[#4a3b32] transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-4 py-2 rounded-lg bg-[#2c2219] border border-border-coffee hover:bg-[#4a3b32] text-white transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UJE Admin - Book Directory</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec6d13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221810",
+                        "coffee-dark": "#181411",
+                        "coffee-medium": "#392f28",
+                        "coffee-light": "#54433a",
+                        "text-secondary": "#b9a89d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark coffee theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #181411; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #392f28; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ec6d13; 
+        }
+        .glass-panel {
+            background: rgba(57, 47, 40, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden selection:bg-primary selection:text-white">
+<div class="flex h-screen w-full">
+<!-- Side Navigation -->
+<aside class="hidden w-64 flex-col border-r border-[#392f28] bg-coffee-dark md:flex">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-[#392f28]" data-alt="UJE Admin Logo - Abstract geometric shape in orange and brown" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAy1TMZFPn4dfPS73PUvRiyNRTRyarxk7GfpHf_tzWIPgcvtU7k74QXuDoelKv_nZ4RbWFfumSVSOU3UbCurLS2pxKoUo28Q11Tsa8RHpLElZPOZ2z-IXXfA-nZjCXmilQg-4ufOutXA2fMmuirqgKnaoy44wUn0UsGEyoeELb6uX-N6d6cIiY4NLqA_HI6ozy0L--Cm0yS6WjIRYORFBvs3HJFqWyt9N7o5-W375vugzJAwmPq8FD6m2Tpwhf1OXFby2gS0j1h-DQ");'></div>
+<h1 class="text-white text-xl font-bold tracking-tight">UJE Admin</h1>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-coffee-medium hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<!-- Active State: Books -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-coffee-medium text-white shadow-sm ring-1 ring-white/5" href="#">
+<span class="material-symbols-outlined text-primary fill-1">book</span>
+<p class="text-sm font-bold">Books</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-coffee-medium hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">person</span>
+<p class="text-sm font-medium">Authors</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-coffee-medium hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">group</span>
+<p class="text-sm font-medium">Users</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-coffee-medium hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">reviews</span>
+<p class="text-sm font-medium">Reviews</p>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-coffee-medium hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+<div class="h-px w-full bg-[#392f28] my-1"></div>
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="size-8 rounded-full bg-cover bg-center border border-primary/30" data-alt="Admin User Profile Picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzA450ONgjYCSxGdTEaKx--61YITHtEjVldGihiecNhAkF_1UzU2O39QifBcOpyqVHuemw5ggQoDIn0FVRYXc7xuUs397OjNM2qQQPpM2AHr5JvnTddjDaa4juXynfs5xsgDv72RTdJ-nhH_8zfZkqb2YHJhl3e-c-XDi2vcFeluyU7U-DrmvvaUPzIwzXvaPHYo0aUPCZytVLQJ9wN0ZoqK1OCtaTYigyydxp_ogSL0PbRT_Yx3xGmHKNTiC6mfHd8t9yoco9qVA");'></div>
+<div class="flex flex-col">
+<p class="text-white text-xs font-bold">Admin User</p>
+<p class="text-text-secondary text-[10px]">admin@uje.com</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex flex-1 flex-col h-full overflow-hidden bg-background-dark relative">
+<!-- Background Decoration (Glassmorphism effect support) -->
+<div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-coffee-light/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Top Header -->
+<header class="flex flex-shrink-0 items-center justify-between border-b border-[#392f28] bg-coffee-dark/80 backdrop-blur-md px-6 py-4 z-20">
+<div class="flex items-center gap-4 text-white">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-text-secondary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Book Directory</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg size-10 bg-coffee-medium text-white hover:bg-coffee-light transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-coffee-medium"></span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-coffee-medium text-white hover:bg-coffee-light transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-6 relative z-10">
+<div class="mx-auto flex w-full max-w-7xl flex-col gap-6">
+<!-- Page Heading & Actions -->
+<div class="flex flex-wrap items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-white text-3xl font-black tracking-tight">Manage Books</h1>
+<p class="text-text-secondary text-base">Create, edit, and manage your book inventory.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-coffee-medium text-white text-sm font-bold border border-white/5 hover:bg-coffee-light transition-colors">
+<span class="material-symbols-outlined mr-2 text-[18px]">file_upload</span>
+                                Import
+                            </button>
+<button class="flex items-center justify-center rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined mr-2 text-[20px]">add</span>
+                                Add New Book
+                            </button>
+</div>
+</div>
+<!-- Toolbar: Search & Filters -->
+<div class="glass-panel rounded-xl p-4 flex flex-col gap-4">
+<div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+<!-- Search -->
+<div class="relative w-full md:max-w-md">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+<span class="material-symbols-outlined text-text-secondary">search</span>
+</div>
+<input class="block w-full rounded-lg border-0 bg-coffee-medium py-2.5 pl-10 pr-3 text-white placeholder:text-text-secondary focus:ring-2 focus:ring-primary focus:bg-coffee-dark transition-all sm:text-sm" placeholder="Search by Title, Author, or ISBN..." type="text"/>
+</div>
+<!-- View Toggle & Sort -->
+<div class="flex gap-3 w-full md:w-auto">
+<!-- Filter Dropdown -->
+<div class="relative flex-1 md:w-40">
+<select class="w-full appearance-none rounded-lg bg-coffee-medium border-0 py-2.5 pl-3 pr-8 text-sm text-white focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Genre: All</option>
+<option>Fiction</option>
+<option>Non-Fiction</option>
+<option>Sci-Fi</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-text-secondary">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<!-- Status Dropdown -->
+<div class="relative flex-1 md:w-40">
+<select class="w-full appearance-none rounded-lg bg-coffee-medium border-0 py-2.5 pl-3 pr-8 text-sm text-white focus:ring-1 focus:ring-primary cursor-pointer">
+<option>Status: All</option>
+<option>Published</option>
+<option>Draft</option>
+<option>Archived</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-text-secondary">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<!-- Segmented View Control -->
+<div class="flex bg-coffee-medium rounded-lg p-1 shrink-0">
+<button class="flex items-center justify-center rounded px-3 py-1 bg-coffee-dark text-white shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">table_rows</span>
+</button>
+<button class="flex items-center justify-center rounded px-3 py-1 text-text-secondary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-coffee-light/30 bg-coffee-medium/50 text-xs font-semibold uppercase tracking-wider text-text-secondary">
+<th class="px-6 py-4 w-10">
+<input class="rounded border-coffee-light bg-coffee-dark text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</th>
+<th class="px-6 py-4">Book Details</th>
+<th class="px-6 py-4">Genre</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Stats</th>
+<th class="px-6 py-4">Creator</th>
+<th class="px-6 py-4 text-center">Featured</th>
+<th class="px-6 py-4 text-center">Trending</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-coffee-light/20 text-sm">
+<!-- Row 1 -->
+<tr class="group hover:bg-coffee-medium/30 transition-colors">
+<td class="px-6 py-4 align-middle">
+<input class="rounded border-coffee-light bg-coffee-dark text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-12 flex-shrink-0 overflow-hidden rounded bg-gray-800 shadow-sm">
+<img alt="Book cover of The Midnight Library" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi3L4sxb3BxojlaPNZ3HatNVzgSJjJ003ZQqA73scnH-xut09d-UCJ4fAH6DfauSxGDQ1n-nPieoQrsfjScT3hVL4Hgq8B-tNrA3oqFi8h5Ed7Rlou_K2fkI1wxn_K5a50_IUJF8fu07tPirecCbHru9NMDC37qy_W3DHwWDVM66lLIxqoNLS4sT_fx5nBobQiG2WQeEbnVEJ58p9jZsFvOwp3gie8LWEf_sXpmQ-seNM8fNW2whGj_VdLp7fksQHJVH-4d_HX8b4"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base">The Midnight Library</span>
+<span class="text-text-secondary">Matt Haig</span>
+<span class="text-xs text-text-secondary/60 mt-0.5">ISBN: 978-0525559474</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-coffee-light/40 px-2.5 py-0.5 text-xs font-medium text-white border border-white/10">Fiction</span>
+<span class="inline-flex items-center rounded-full bg-coffee-light/40 px-2.5 py-0.5 text-xs font-medium text-white border border-white/10">Fantasy</span>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-900/30 px-2.5 py-1 text-xs font-bold text-green-400 border border-green-900/50">
+<span class="size-1.5 rounded-full bg-green-400"></span>
+                                                Published
+                                            </span>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="text-white font-bold">4.8</span>
+</div>
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>12.4k</span>
+<span class="text-green-500 text-[10px] ml-1 flex items-center">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 12%
+                                                    </span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-700" data-alt="Avatar of Admin User" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCcaAQCdNUImDKSok8cb-RyENakWRHxZ2FhOEpFwhJONjK-mKCrjqhN5O_VzKuUc8_UtPOixJwE5mIKpTTiSqZzQDjUO8PpGG08PqWJu2FdGvjIOg-USWeADceu3O6Pu9q3-DTPbVKzPAsn8EhGBhI4aXH1YHyUsALuCfJ90zFHgrNtcQ4DHCwSAjFw1e3er9NvEHb4W0lYVwCFm2mPtQlrAre4JYAL7YUd3KK0Wm_2upTrDR7N6LvQkJltPI36eaH4x7mqjkmOoPw"); background-size: cover;'></div>
+<a class="text-primary hover:underline text-xs font-medium" href="#">@admin</a>
+</div>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle ON -->
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary" role="switch">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle OFF -->
+<button aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-coffee-light" role="switch">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1 text-text-secondary hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-coffee-medium/30 transition-colors">
+<td class="px-6 py-4 align-middle">
+<input class="rounded border-coffee-light bg-coffee-dark text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-12 flex-shrink-0 overflow-hidden rounded bg-gray-800 shadow-sm">
+<img alt="Book cover of Dune" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpSwSSnJSr5QxEJE_g9X4ky_WEkoyosLkid4kzImy_DI5ucayp-_4ZE0cFO76jdQZEzkaount_GPRl9vXEx2TYisDBYld9qZFkIyf_aAn3lpmkxp2SllMLjC3yAPNBvwoLU2DtQHdCck6qZju9bGPztH6-uYAqXCNm7PFcXJdsRd2SGO4S95LilJgOMn8Dnv7rVP4CNcvqyLwNpN69ABSPq9y3R4cDJiuzr0aQB7H4z1vhvoNUeg0f5Z2sfMeYlqP1tCq1stLzzpw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base">Dune</span>
+<span class="text-text-secondary">Frank Herbert</span>
+<span class="text-xs text-text-secondary/60 mt-0.5">ISBN: 978-0441172719</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-coffee-light/40 px-2.5 py-0.5 text-xs font-medium text-white border border-white/10">Sci-Fi</span>
+<span class="inline-flex items-center rounded-full bg-coffee-light/40 px-2.5 py-0.5 text-xs font-medium text-white border border-white/10">Classic</span>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-900/30 px-2.5 py-1 text-xs font-bold text-green-400 border border-green-900/50">
+<span class="size-1.5 rounded-full bg-green-400"></span>
+                                                Published
+                                            </span>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="text-white font-bold">4.9</span>
+</div>
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>45.2k</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-700" data-alt="Avatar of Admin User" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPZH4h_KbsKAT-3v40O7p7ED2gCHPsXxO7IU5e4wu66-_Vqkx3XFr8EG9lSRhtDyOrqhdJFmLw2KT1-Evobj-beI8XBHxMN8DnMevF6HsoFvg2h0Z-s7xmIvTB6hgf4ULbktSUSloYyClHwI1JY-d9A5TFxYMV822Asgp9hmSFtaz1wdBYMlyNOXg57GKpNWgp8S0KPtPr3ZiqvGcG-C2kc-pSv1pUIac1Y2TW5he1BfewjyQCleCYKC6S2w4aMQ3yEIXJunl804M"); background-size: cover;'></div>
+<a class="text-primary hover:underline text-xs font-medium" href="#">@admin</a>
+</div>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle ON -->
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary" role="switch">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle ON -->
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary" role="switch">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1 text-text-secondary hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-coffee-medium/30 transition-colors">
+<td class="px-6 py-4 align-middle">
+<input class="rounded border-coffee-light bg-coffee-dark text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-12 flex-shrink-0 overflow-hidden rounded bg-gray-800 shadow-sm opacity-60">
+<div class="h-full w-full bg-coffee-light flex items-center justify-center">
+<span class="material-symbols-outlined text-white/20">image</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base">Atomic Habits</span>
+<span class="text-text-secondary">James Clear</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-coffee-light/40 px-2.5 py-0.5 text-xs font-medium text-white border border-white/10">Self-Help</span>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-gray-500/20 px-2.5 py-1 text-xs font-bold text-gray-400 border border-gray-500/30">
+<span class="size-1.5 rounded-full bg-gray-400"></span>
+                                                Draft
+                                            </span>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-col gap-1">
+<span class="text-text-secondary text-xs">-</span>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-700" data-alt="Avatar of Admin User" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDw4pKCyMVGNM8f3Rl9amLolC5WjPd-EsvuQ8jeGAY6ebm6-v3mWqkAaRYIiXZGCZ4_OESv1dC4LsnZ26PhLa9AiqSAWtnER1i-8vEYDEhk2qQBsMg7i0HhASNiH68MxgAuBjOmaeD3aCXzOLG9yO-TAT1WOud9Pt9KX7-P1YQGA65NnZO9JdC5yqCBIALkaFSXKcsVevg3zeRP30TChvcKYAePO9ojvae2Qv_WpX-4eujiabhb6-Mt9Rbb08Pv6bgvt_HPeB-mGhY"); background-size: cover;'></div>
+<a class="text-primary hover:underline text-xs font-medium" href="#">@admin</a>
+</div>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle OFF -->
+<button aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-coffee-light" role="switch">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle OFF -->
+<button aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-coffee-light" role="switch">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1 text-text-secondary hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-coffee-medium/30 transition-colors">
+<td class="px-6 py-4 align-middle">
+<input class="rounded border-coffee-light bg-coffee-dark text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-12 flex-shrink-0 overflow-hidden rounded bg-gray-800 shadow-sm">
+<img alt="Book cover of Project Hail Mary" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyLQdw8cSLjfWDHt2xKOiLZ38F23N-tzIQHfXI-Rm4JqDSgBhblLSKjXM5SkJ9j4TZdu9aoZdC3ISLuNsLOaKnE-THy5--AIbFkXOxBch13qn613JumJs4OJiAnqpqr2kX0ppQnhY1pCQucWV2tBZ5uuGD6_mz_66ejFWHyZwSXlBNufSSnr1olrp7BhgReyVNrrfsNjsEww_cKITPYzYFsu88d3w4Ziy5MfejnMsDbvDtRyLHp4xg9Q80m10l_hvdYCBZEhDBGpo"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base">Project Hail Mary</span>
+<span class="text-text-secondary">Andy Weir</span>
+<span class="text-xs text-text-secondary/60 mt-0.5">ISBN: 978-0593135204</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-coffee-light/40 px-2.5 py-0.5 text-xs font-medium text-white border border-white/10">Sci-Fi</span>
+<span class="inline-flex items-center rounded-full bg-coffee-light/40 px-2.5 py-0.5 text-xs font-medium text-white border border-white/10">Adventure</span>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-900/30 px-2.5 py-1 text-xs font-bold text-green-400 border border-green-900/50">
+<span class="size-1.5 rounded-full bg-green-400"></span>
+                                                Published
+                                            </span>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="text-white font-bold">4.9</span>
+</div>
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>30.1k</span>
+<span class="text-green-500 text-[10px] ml-1 flex items-center">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> 8%
+                                                    </span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-middle">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-700" data-alt="Avatar of Admin User" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3sjBqHGdKbceZopwd7IwYOrTLgJWyzpsfzDpxV-bFcXgPRNI2bBc2GoLyOCwPwEXCewjWeAB8dQUzWDUhME-XyVlx3FRTEruSQ8kHXUxrc8UdHSjI00FHhCm6RYs-vnjsL1p6dkXBrCxr1jvMbpboUT6TuvcMBNugFqopoissA_8-jSLJxRh4OC9K5d0fa5Ax9M9MSi74pHeoj9jpJIMQN3t8QrSWe1zgwF_5l0uTKMdjxbQAmgt-2LnfH6DX62APfo8JesEGHIY"); background-size: cover;'></div>
+<a class="text-primary hover:underline text-xs font-medium" href="#">@admin</a>
+</div>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle ON -->
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary" role="switch">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-center">
+<!-- Toggle OFF -->
+<button aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-coffee-light" role="switch">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</td>
+<td class="px-6 py-4 align-middle text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 text-text-secondary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1 text-text-secondary hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between border-t border-coffee-light/30 px-6 py-4 bg-coffee-medium/20">
+<div class="text-sm text-text-secondary">
+                                Showing <span class="font-medium text-white">1</span> to <span class="font-medium text-white">4</span> of <span class="font-medium text-white">248</span> results
+                            </div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg border border-coffee-light bg-coffee-dark px-3 py-1.5 text-sm font-medium text-text-secondary hover:bg-coffee-medium hover:text-white disabled:opacity-50">
+                                    Previous
+                                </button>
+<button class="flex items-center justify-center rounded-lg border border-coffee-light bg-coffee-dark px-3 py-1.5 text-sm font-medium text-text-secondary hover:bg-coffee-medium hover:text-white disabled:opacity-50">
+                                    Next
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

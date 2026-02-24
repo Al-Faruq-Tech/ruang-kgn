@@ -1,0 +1,793 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN TOKENS (CSS Variables)
+   Matches Android Color.kt palette
+   ============================================ */
+@layer base {
+    :root {
+        --color-primary: #A66E38;
+        --color-primary-coffee: #8B6B4D;
+        --color-highlight-latte: #E6A866;
+        --color-progress-start: #E6A866;
+        --color-progress-end: #A66E38;
+        --color-coffee-gradient-start: #8B6B4D;
+        --color-coffee-gradient-end: #3E2C22;
+        --color-background: #FFFBF5;
+        --color-background-warm-end: #F5EDE4;
+        --color-glass-surface: #FFFFFF;
+        --color-glass-surface-light: #FFFBF5;
+        --color-glass-border: rgba(166, 110, 56, 0.15);
+        --color-surface-dim: #F5EDE4;
+        --color-text-primary: #2C1F17;
+        --color-text-secondary: #887563;
+        --color-text-muted: #887563;
+        --color-shadow: rgba(166, 110, 56, 0.15);
+        --color-shadow-ambient: rgba(230, 168, 102, 0.1);
+        --radius-lg: 14px;
+        --radius-xl: 20px;
+        --radius-2xl: 24px;
+    }
+
+    .dark {
+        --color-background: #2C1F17;
+        --color-background-warm-end: #2C1F17;
+        --color-glass-surface: #3E2C22;
+        --color-glass-surface-light: #523A2D;
+        --color-glass-border: rgba(255, 255, 255, 0.1);
+        --color-surface-dim: #3E2C22;
+        --color-text-primary: #FFFFFF;
+        --color-text-secondary: #D7CCC8;
+        --color-text-muted: #887563;
+        --color-shadow: rgba(0, 0, 0, 0.4);
+        --color-shadow-ambient: rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* ============================================
+   GLOBAL TYPOGRAPHY
+   ============================================ */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   SCROLLBAR (Custom Webkit)
+   ============================================ */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-text-muted);
+    border-radius: 9999px;
+    opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary);
+}
+
+/* ============================================
+   MATERIAL SURFACE UTILITIES
+   ============================================ */
+.glass-panel {
+    background-color: var(--color-glass-surface);
+    border: 1px solid var(--color-glass-border);
+    box-shadow:
+        0 1px 3px var(--color-shadow),
+        0 4px 12px var(--color-shadow-ambient);
+    border-radius: var(--radius-xl);
+}
+
+.dark .glass-panel {
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.4),
+        0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.glass-header {
+    background-color: var(--color-glass-surface);
+    border-bottom: 1px solid var(--color-glass-border);
+    box-shadow: 0 1px 4px var(--color-shadow);
+}
+
+.dark .glass-header {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   MATERIAL COMPONENT UTILITIES
+   ============================================ */
+.md-button {
+    @apply rounded-full px-6 py-2.5 font-medium transition-all duration-200;
+}
+
+.md-button-primary {
+    background: linear-gradient(135deg, var(--color-progress-start), var(--color-progress-end));
+    color: white;
+    box-shadow: 0 4px 16px rgba(224, 159, 86, 0.35);
+    transition: all 0.2s ease;
+}
+
+.md-button-primary:hover {
+    box-shadow: 0 6px 20px rgba(224, 159, 86, 0.45);
+    transform: translateY(-1px);
+}
+
+.md-button-primary:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(224, 159, 86, 0.25);
+}
+
+.md-card {
+    @apply glass-panel;
+}
+
+/* Material Symbols sizing */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.fill-1 {
+    font-variation-settings: 'FILL' 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slide-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(167, 110, 57, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(167, 110, 57, 0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes bounce-subtle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes blob-float-1 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -20px) scale(1.05);
+    }
+
+    66% {
+        transform: translate(-15px, 15px) scale(0.97);
+    }
+}
+
+@keyframes blob-float-2 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(-20px, 25px) scale(1.03);
+    }
+
+    66% {
+        transform: translate(25px, -10px) scale(0.95);
+    }
+}
+
+@keyframes blob-float-3 {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(10px, -30px) scale(1.08);
+    }
+}
+
+@keyframes logo-glow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.18;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: scale(1.1);
+    }
+}
+
+.animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.animate-fadeInScale {
+    animation: fadeInScale 0.2s ease-out;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+.animate-bounce-subtle {
+    animation: bounce-subtle 0.5s ease-in-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out backwards;
+}
+
+/* Skeleton loader */
+.skeleton {
+    background: linear-gradient(90deg,
+            rgba(245, 237, 228, 0.5) 25%,
+            rgba(230, 168, 102, 0.12) 50%,
+            rgba(245, 237, 228, 0.5) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+
+.dark .skeleton {
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.03) 25%,
+            rgba(255, 255, 255, 0.08) 50%,
+            rgba(255, 255, 255, 0.03) 75%);
+    background-size: 200% 100%;
+}
+
+/* Card hover effects */
+.card-hover {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px var(--color-shadow);
+}
+
+/* Button press effect */
+.btn-press:active {
+    transform: scale(0.97);
+}
+
+/* Focus ring */
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(224, 159, 86, 0.4);
+}
+
+/* Staggered animation delays */
+.delay-100 {
+    animation-delay: 100ms;
+}
+
+.delay-200 {
+    animation-delay: 200ms;
+}
+
+.delay-300 {
+    animation-delay: 300ms;
+}
+
+.delay-400 {
+    animation-delay: 400ms;
+}
+
+.delay-500 {
+    animation-delay: 500ms;
+}
+
+/* Number counter animation */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-countUp {
+    animation: countUp 0.5s ease-out forwards;
+}
+
+/* ============================================
+   LOGIN PAGE STYLES
+   Matches Android LoginScreen.kt design
+   ============================================ */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #FAF8F6 0%, #FFF0E0 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+}
+
+/* Animated floating blobs (same as Android BackgroundBlobs) */
+.login-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.login-blob-1 {
+    width: 300px;
+    height: 300px;
+    top: -60px;
+    left: -60px;
+    background: rgba(224, 159, 86, 0.22);
+    animation: blob-float-1 7s ease-in-out infinite;
+}
+
+.login-blob-2 {
+    width: 250px;
+    height: 250px;
+    top: -50px;
+    right: -40px;
+    background: rgba(255, 245, 230, 0.55);
+    animation: blob-float-2 8s ease-in-out infinite;
+}
+
+.login-blob-3 {
+    width: 250px;
+    height: 250px;
+    bottom: -60px;
+    left: -20px;
+    background: rgba(200, 121, 65, 0.16);
+    animation: blob-float-3 9s ease-in-out infinite;
+}
+
+.login-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.login-logo-glow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.login-logo-glow::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    opacity: 0.18;
+    filter: blur(20px);
+    animation: logo-glow-pulse 3s ease-in-out infinite;
+}
+
+.login-logo-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: var(--color-glass-surface-light);
+    border: 2px solid rgba(224, 159, 86, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 4px 16px rgba(224, 159, 86, 0.18),
+        0 1px 4px rgba(139, 107, 77, 0.1);
+    position: relative;
+}
+
+.login-logo-emoji {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.login-logo-box img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.login-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--color-primary-coffee);
+    letter-spacing: -0.5px;
+    margin: 0 0 4px;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+/* Form Card */
+.login-form-card {
+    width: 100%;
+    background: rgba(255, 255, 254, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-2xl);
+    border: 1px solid rgba(224, 159, 86, 0.12);
+    padding: 32px 28px;
+    box-shadow:
+        0 4px 20px rgba(139, 107, 77, 0.08),
+        0 1px 4px rgba(139, 107, 77, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeInScale 0.4s ease-out;
+}
+
+.login-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(220, 38, 38, 0.08);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    color: #dc2626;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(26, 26, 26, 0.65);
+    padding-left: 4px;
+}
+
+.login-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--color-highlight-latte);
+    font-size: 20px !important;
+    pointer-events: none;
+}
+
+.login-input {
+    width: 100%;
+    background: var(--color-glass-surface-light);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    padding: 14px 16px 14px 46px;
+    font-size: 15px;
+    color: var(--color-text-primary);
+    box-shadow: 0 2px 6px rgba(224, 159, 86, 0.08);
+    transition: all 0.2s ease;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.login-input::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.6;
+}
+
+.login-input:focus {
+    border-color: var(--color-highlight-latte);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(224, 159, 86, 0.15), 0 2px 8px rgba(224, 159, 86, 0.12);
+}
+
+.login-input-password {
+    padding-right: 48px;
+}
+
+.login-toggle-pw {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--color-highlight-latte);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+
+.login-toggle-pw:hover {
+    background: rgba(224, 159, 86, 0.1);
+}
+
+.login-forgot-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login-forgot-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.login-forgot-link:hover {
+    color: var(--color-highlight-latte);
+}
+
+/* Submit Button – Gradient matching Android */
+.login-submit-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--color-progress-start), var(--color-progress-end));
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(224, 159, 86, 0.4);
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+    margin-top: 4px;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+    box-shadow: 0 8px 28px rgba(224, 159, 86, 0.5);
+    transform: translateY(-1px);
+}
+
+.login-submit-btn:active:not(:disabled) {
+    transform: scale(0.97);
+    box-shadow: 0 3px 12px rgba(224, 159, 86, 0.3);
+}
+
+.login-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Footer */
+.login-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 32px;
+    opacity: 0.7;
+}
+
+/* ============================================
+   SIDEBAR & LAYOUT ENHANCEMENTS
+   ============================================ */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 20px;
+}
+
+.sidebar-brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-brand-icon img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.sidebar-brand-text h1 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--color-primary-coffee);
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.sidebar-brand-text span {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+}
+
+/* Nav item hover & active (Android-like pill states) */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    margin: 2px 8px;
+    border-radius: 9999px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+.nav-item:hover {
+    background: rgba(224, 159, 86, 0.08);
+    color: var(--color-primary-coffee);
+}
+
+.nav-item.active {
+    background: rgba(166, 110, 56, 0.12);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Dark mode nav items */
+.dark .nav-item {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.dark .nav-item:hover {
+    background: rgba(224, 159, 86, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.dark .nav-item.active {
+    background: rgba(166, 110, 56, 0.2);
+    color: var(--color-highlight-latte);
+}
+
+/* Divider labels in sidebar */
+.nav-divider-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-muted);
+    padding: 16px 24px 6px;
+}

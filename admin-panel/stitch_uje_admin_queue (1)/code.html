@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creator Verification Queue - UJE Reading Admin</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a76e39",
+                        "primary-dark": "#8a5a2e",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#161412",
+                        "surface-dark": "#1e1914",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-bg": "rgba(30, 25, 20, 0.7)",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Glassmorphism utility */
+        .glass-panel {
+            background-color: rgba(30, 25, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161412; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #35302c; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a76e39; 
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-white overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="w-64 h-full flex flex-col border-r border-[#35302c] bg-surface-dark/95 hidden md:flex shrink-0 z-20">
+<div class="p-6 flex flex-col gap-8 h-full">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary/20 p-2 rounded-xl border border-primary/30">
+<span class="material-symbols-outlined text-primary" style="font-size: 28px;">menu_book</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold leading-none tracking-tight">UJE Admin</h1>
+<p class="text-[#b3aba2] text-xs font-normal mt-1">Reading App Panel</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2 flex-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#b3aba2] hover:bg-[#35302c] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-white transition-colors">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#b3aba2] hover:bg-[#35302c] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-white transition-colors">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#b3aba2] hover:bg-[#35302c] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-white transition-colors">library_books</span>
+<span class="text-sm font-medium">Books</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined material-symbols-filled">verified_user</span>
+<span class="text-sm font-bold">Verification Queue</span>
+<span class="ml-auto bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#b3aba2] hover:bg-[#35302c] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-white transition-colors">flag</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#b3aba2] hover:bg-[#35302c] hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-white transition-colors">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<!-- User Profile Snippet in Sidebar Footer -->
+<div class="mt-auto border-t border-[#35302c] pt-4 px-2">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-[#35302c]" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEg3lEx2etWOcND4kcFgdR1Y6svR6z928uhCl6KYiuNP4gMMgIrSEeoefP_P7vT_YH96nxqLOrmtk3XCzwdB9LcprpNNdV6OILXS2WWM2oiPYmnQumxUqNfUwrmSiJ49LUw2mFpC2H_6ABA-W5J1VXf5gJglNNzsKeza-0ItQmO-Jxh6KDdstPS_l_3_unuSdtW2b5al3cUYlgdovtrFeWH2cWhtRKTOiIP1xxV8N-xMpy3QFx1fTNqHe2mCLzkAteMEv9hOhHLNw");'></div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-sm font-medium text-white truncate">Admin User</span>
+<span class="text-xs text-[#b3aba2] truncate">Super Admin</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Layout -->
+<div class="flex-1 flex flex-col h-full relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#2a241f] via-[#161412] to-[#161412]">
+<!-- Header -->
+<header class="h-16 border-b border-[#35302c] bg-surface-dark/50 backdrop-blur-md flex items-center justify-between px-6 shrink-0 z-10 sticky top-0">
+<!-- Left: Breadcrumbs & Mobile Menu Trigger -->
+<div class="flex items-center gap-4">
+<button class="md:hidden text-[#b3aba2] hover:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<nav class="hidden sm:flex items-center text-sm font-medium">
+<a class="text-[#b3aba2] hover:text-white transition-colors" href="#">Dashboard</a>
+<span class="mx-2 text-[#35302c] material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-white">Verification Queue</span>
+</nav>
+</div>
+<!-- Right: Search & Actions -->
+<div class="flex items-center gap-4">
+<!-- Search Bar -->
+<div class="hidden md:flex items-center bg-[#35302c]/50 border border-[#35302c] rounded-lg px-3 py-1.5 w-64 focus-within:border-primary/50 focus-within:bg-[#35302c] transition-all">
+<span class="material-symbols-outlined text-[#b3aba2] text-[20px]">search</span>
+<input class="bg-transparent border-none text-sm text-white placeholder-[#b3aba2] focus:ring-0 w-full ml-2" placeholder="Search requests..." type="text"/>
+</div>
+<button class="relative p-2 text-[#b3aba2] hover:text-white hover:bg-[#35302c] rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-primary border-2 border-[#161412]"></span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto p-6 md:p-8">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-6">
+<!-- Page Heading & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-bold text-white tracking-tight flex items-center gap-3">
+                            Creator Verification Queue
+                            <span class="bg-[#35302c] text-[#b3aba2] text-sm font-semibold px-2.5 py-0.5 rounded-full border border-[#4a443e]">12 Pending</span>
+</h1>
+<p class="text-[#b3aba2] mt-2 max-w-2xl">Review applications from users requesting creator status to publish original content on UJE.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-[#35302c] hover:bg-[#453f3a] text-white text-sm font-medium rounded-lg border border-[#4a443e] transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                            History
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white text-sm font-bold rounded-lg shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[18px]">check_box</span>
+                            Bulk Actions
+                        </button>
+</div>
+</div>
+<!-- Filters Toolbar -->
+<div class="glass-panel rounded-xl p-3 flex flex-wrap gap-4 items-center justify-between">
+<div class="flex items-center gap-2 overflow-x-auto">
+<button class="px-3 py-1.5 rounded-lg bg-primary/20 text-primary border border-primary/30 text-sm font-medium whitespace-nowrap">
+                            Pending Review
+                        </button>
+<button class="px-3 py-1.5 rounded-lg text-[#b3aba2] hover:bg-[#35302c] hover:text-white transition-colors text-sm font-medium whitespace-nowrap">
+                            Waitlisted
+                        </button>
+<button class="px-3 py-1.5 rounded-lg text-[#b3aba2] hover:bg-[#35302c] hover:text-white transition-colors text-sm font-medium whitespace-nowrap">
+                            Rejected
+                        </button>
+</div>
+<div class="flex items-center gap-3 ml-auto">
+<div class="flex items-center gap-2 text-sm text-[#b3aba2]">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+<span class="hidden sm:inline">Sort by:</span>
+</div>
+<select class="bg-[#35302c] border border-[#4a443e] text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-1.5 px-3">
+<option>Oldest First</option>
+<option>Newest First</option>
+<option>Highest Stats</option>
+</select>
+</div>
+</div>
+<!-- Grid Layout for Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col gap-4 group hover:border-primary/40 transition-all hover:shadow-xl hover:shadow-black/20">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-[#35302c]" data-alt="User avatar for Sarah Jenkins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAtpCSLnUoUp7RBKeVgfbQszogWGAZIywE_ARc1i4-IGM7Dk-aoSsedCyms2d_Oszul47ERphSTe0_bpkpxZ7RMgz1FnXCC9NCR86s4pviQfSHTOcjPxqAcCIrrNc5qf0h0PLcmykvkvD0hYxVPmL7C_hVuHSzB6nsphwcb07FY6GJ3ZgoQbkNMhS4ryzOrArIHLrhl2xk2YeUaMHSFzZrXhaUdxNKbPCwUBZO-R_YNhdKSvxqA8cfS9GNvDgvSXLDFyogHdFraEYs");'></div>
+<div class="absolute -bottom-1 -right-1 bg-green-500 rounded-full p-0.5 border-2 border-[#1e1914]">
+<div class="h-2 w-2 rounded-full bg-white"></div>
+</div>
+</div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">Sarah Jenkins</h3>
+<p class="text-[#b3aba2] text-xs">Joined Oct 24, 2023</p>
+</div>
+</div>
+<button class="text-[#b3aba2] hover:text-white p-1 rounded hover:bg-[#35302c]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-3 gap-2 bg-[#35302c]/30 rounded-lg p-2 border border-white/5">
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">book</span> Books
+                                </div>
+<span class="text-white font-semibold">45</span>
+</div>
+<div class="flex flex-col items-center text-center border-x border-white/5">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">trophy</span> Pts
+                                </div>
+<span class="text-primary font-semibold">12.4k</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-orange-500">local_fire_department</span> Streak
+                                </div>
+<span class="text-white font-semibold">12d</span>
+</div>
+</div>
+<!-- Reason -->
+<div class="flex-1">
+<p class="text-[#8a8178] text-[10px] uppercase font-bold tracking-wider mb-1">Reason for applying</p>
+<p class="text-[#dcd6d0] text-sm leading-relaxed line-clamp-3">
+                                I have published 3 indie novels and want to share my short stories with the UJE community. I believe my thriller genre fits well...
+                            </p>
+</div>
+<!-- Actions -->
+<div class="grid grid-cols-2 gap-2 mt-auto pt-2">
+<button class="col-span-1 px-3 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-sm font-medium transition-colors">
+                                Reject
+                            </button>
+<button class="col-span-1 px-3 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-primary/10 transition-colors">
+                                Approve
+                            </button>
+<button class="col-span-2 mt-1 py-1.5 text-xs text-[#b3aba2] hover:text-white font-medium flex items-center justify-center gap-1 transition-colors">
+                                View Full Profile <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col gap-4 group hover:border-primary/40 transition-all hover:shadow-xl hover:shadow-black/20">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-[#35302c]" data-alt="User avatar for Marcus Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDW2QgiQK37DpipOeJ7TwgnooDVGYLRDs6tNpRLaZbjdSI7FNJrTwjgp5fBH-_ASLQ2wUEncz3GMN8_dZ1wrofinVEydIOv0ap7L5rT_yilGw0Oe83kpPjfk7uMzatc0jkpIbdjXvQSf8TXc0RsLXTbWNVonO5MOCZVv6ChHjFZUcnegwfxDnpkZeYo9BcHULuS7zFMIwPf4gYrMOHQVUj7qCnxhDdWzfRlykbzeJvpSShmTU-42wqrq-bN2q4CQ7ot046_w9HNduw");'></div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">Marcus Chen</h3>
+<p class="text-[#b3aba2] text-xs">Joined Nov 02, 2023</p>
+</div>
+</div>
+<button class="text-[#b3aba2] hover:text-white p-1 rounded hover:bg-[#35302c]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2 bg-[#35302c]/30 rounded-lg p-2 border border-white/5">
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">book</span> Books
+                                </div>
+<span class="text-white font-semibold">12</span>
+</div>
+<div class="flex flex-col items-center text-center border-x border-white/5">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">trophy</span> Pts
+                                </div>
+<span class="text-primary font-semibold">4.2k</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-orange-500">local_fire_department</span> Streak
+                                </div>
+<span class="text-white font-semibold">3d</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-[#8a8178] text-[10px] uppercase font-bold tracking-wider mb-1">Reason for applying</p>
+<p class="text-[#dcd6d0] text-sm leading-relaxed line-clamp-3">
+                                Writing has always been my passion. I started a blog last year and want to expand to serialized fiction on this platform.
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-auto pt-2">
+<button class="col-span-1 px-3 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-sm font-medium transition-colors">
+                                Reject
+                            </button>
+<button class="col-span-1 px-3 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-primary/10 transition-colors">
+                                Approve
+                            </button>
+<button class="col-span-2 mt-1 py-1.5 text-xs text-[#b3aba2] hover:text-white font-medium flex items-center justify-center gap-1 transition-colors">
+                                View Full Profile <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col gap-4 group hover:border-primary/40 transition-all hover:shadow-xl hover:shadow-black/20">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-[#35302c]" data-alt="User avatar for Elena Rodriguez" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXZ_d0gJAArc7zw3vJiqmid19rw5l5hiMUDtUarZvZ1u7zIVfU1MrZusnrd7JbPws97hSGwE3Z2WeTzJC6diCZGEr5f7yCZI_YELYbnm5XwRFphC7P_5hsUHBS5KXIl0UW7wGsTYlsJI0NeRF7mIpKaESQO_ubcV3a4Dwgqhr0OA821qJBMlwum00Y1PT80ntK1r0lNJVcX0sGk8qXADdchNgCpcB_GNI-Ks4G2muWkvkLGR3YIVyIdOEMme2Loa1b26Kid-q7dhk");'></div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">Elena Rodriguez</h3>
+<p class="text-[#b3aba2] text-xs">Joined Dec 10, 2023</p>
+</div>
+</div>
+<button class="text-[#b3aba2] hover:text-white p-1 rounded hover:bg-[#35302c]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2 bg-[#35302c]/30 rounded-lg p-2 border border-white/5">
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">book</span> Books
+                                </div>
+<span class="text-white font-semibold">182</span>
+</div>
+<div class="flex flex-col items-center text-center border-x border-white/5">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">trophy</span> Pts
+                                </div>
+<span class="text-primary font-semibold">58k</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-orange-500">local_fire_department</span> Streak
+                                </div>
+<span class="text-white font-semibold">89d</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-[#8a8178] text-[10px] uppercase font-bold tracking-wider mb-1">Reason for applying</p>
+<p class="text-[#dcd6d0] text-sm leading-relaxed line-clamp-3">
+                                Avid reader turned writer. I've been a beta reader for 2 years and now have a completed manuscript ready for the world.
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-auto pt-2">
+<button class="col-span-1 px-3 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-sm font-medium transition-colors">
+                                Reject
+                            </button>
+<button class="col-span-1 px-3 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-primary/10 transition-colors">
+                                Approve
+                            </button>
+<button class="col-span-2 mt-1 py-1.5 text-xs text-[#b3aba2] hover:text-white font-medium flex items-center justify-center gap-1 transition-colors">
+                                View Full Profile <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 4 (New) -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col gap-4 group hover:border-primary/40 transition-all hover:shadow-xl hover:shadow-black/20">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-[#35302c]" data-alt="User avatar for David Kim" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBh-cGSvzP1z59IaocE8RcXbDUFKCwqCYVAG4L_RGxATeK4blyjTjrEZwTsPA_9T1OcI--ls0WpHTt0jBH1h7xmOTjmRh20bnxuDnIt5i9jSX71hOhNZCszVlysCpigO5jWcKm-bdo7eBHpo4l65MeIQTwWzbqumWovdBARxCM72I7TKSZM0L8OtA2zCIxg0gGGCCW32-WUKUntp4x4CZXyPtRJCXsdRYMtWJAEUl64pqR8IRGJXcqc3OxszuklWff3zUyWVk0dJDU");'></div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">David Kim</h3>
+<p class="text-[#b3aba2] text-xs">Joined Jan 05, 2024</p>
+</div>
+</div>
+<button class="text-[#b3aba2] hover:text-white p-1 rounded hover:bg-[#35302c]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2 bg-[#35302c]/30 rounded-lg p-2 border border-white/5">
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">book</span> Books
+                                </div>
+<span class="text-white font-semibold">0</span>
+</div>
+<div class="flex flex-col items-center text-center border-x border-white/5">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">trophy</span> Pts
+                                </div>
+<span class="text-primary font-semibold">50</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-orange-500">local_fire_department</span> Streak
+                                </div>
+<span class="text-white font-semibold">1d</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-[#8a8178] text-[10px] uppercase font-bold tracking-wider mb-1">Reason for applying</p>
+<p class="text-[#dcd6d0] text-sm leading-relaxed line-clamp-3">
+                                Just joined but I have a lot of content from Wattpad that I want to migrate here. Please approve quickly.
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-auto pt-2">
+<button class="col-span-1 px-3 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-sm font-medium transition-colors">
+                                Reject
+                            </button>
+<button class="col-span-1 px-3 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-primary/10 transition-colors">
+                                Approve
+                            </button>
+<button class="col-span-2 mt-1 py-1.5 text-xs text-[#b3aba2] hover:text-white font-medium flex items-center justify-center gap-1 transition-colors">
+                                View Full Profile <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col gap-4 group hover:border-primary/40 transition-all hover:shadow-xl hover:shadow-black/20">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-[#35302c]" data-alt="User avatar for Priya Patel" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAlNi_QvrKmNDQm6iMrLHRCZsR2v_OZhRAqJIcXCgKT4doxRUi-QArMwkvAS0cry42ZZKSw8dmiej4mEwzBwZosER7M51d_Dmzfu0apntdTo2q3N8lIrpjU-moJf7J9e9UzxxuNq-95Jvpx447e-E7mxmdMhdZffPLyQYyFB0FW65TSw0ugPnr_FHMORoMvKaqk1j-SgWIF5DyBOHC__70JSEK4M0ibU18c9KslL7mbVQ9vNYagqMV0E1kkPFTGPU0XKIGRzq8-zuc");'></div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">Priya Patel</h3>
+<p class="text-[#b3aba2] text-xs">Joined Aug 15, 2023</p>
+</div>
+</div>
+<button class="text-[#b3aba2] hover:text-white p-1 rounded hover:bg-[#35302c]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2 bg-[#35302c]/30 rounded-lg p-2 border border-white/5">
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">book</span> Books
+                                </div>
+<span class="text-white font-semibold">67</span>
+</div>
+<div class="flex flex-col items-center text-center border-x border-white/5">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">trophy</span> Pts
+                                </div>
+<span class="text-primary font-semibold">21k</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-orange-500">local_fire_department</span> Streak
+                                </div>
+<span class="text-white font-semibold">45d</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-[#8a8178] text-[10px] uppercase font-bold tracking-wider mb-1">Reason for applying</p>
+<p class="text-[#dcd6d0] text-sm leading-relaxed line-clamp-3">
+                                I'm a poetry enthusiast. I've been sharing my work on social media and want to find a dedicated reading community.
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-auto pt-2">
+<button class="col-span-1 px-3 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-sm font-medium transition-colors">
+                                Reject
+                            </button>
+<button class="col-span-1 px-3 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-primary/10 transition-colors">
+                                Approve
+                            </button>
+<button class="col-span-2 mt-1 py-1.5 text-xs text-[#b3aba2] hover:text-white font-medium flex items-center justify-center gap-1 transition-colors">
+                                View Full Profile <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col gap-4 group hover:border-primary/40 transition-all hover:shadow-xl hover:shadow-black/20">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-[#35302c]" data-alt="User avatar for James Wilson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAal2qbjbkH298X1DZpLcvr3dlk3Os9zcwhmtKvSNJh7Gm--YUygiIgNvlD4XcFQtgJ_MkWUZjAciW5-KSh1AEzlfFHg1Ii6kr5IO4OIaqBjZTlKVPVERBQ8tLoHEXGK2Cfeasfpb4JO6z9B47PnAIXYXRL3TW5iPYAUeYKanDQQpRuhzpYWoxv5leSo7VGe-Ncc11Oq44cJojGw2fK-nznkDB7vrK8uEzNvg5ScR3QqffP0WLXyUKOp6cFjfl-xDxbl6u74lKOIY8");'></div>
+<div>
+<h3 class="text-white font-bold text-base leading-tight">James Wilson</h3>
+<p class="text-[#b3aba2] text-xs">Joined Feb 12, 2024</p>
+</div>
+</div>
+<button class="text-[#b3aba2] hover:text-white p-1 rounded hover:bg-[#35302c]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2 bg-[#35302c]/30 rounded-lg p-2 border border-white/5">
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">book</span> Books
+                                </div>
+<span class="text-white font-semibold">8</span>
+</div>
+<div class="flex flex-col items-center text-center border-x border-white/5">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px]">trophy</span> Pts
+                                </div>
+<span class="text-primary font-semibold">1.5k</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="flex items-center gap-1 text-[#b3aba2] text-[10px] uppercase font-bold tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-orange-500">local_fire_department</span> Streak
+                                </div>
+<span class="text-white font-semibold">5d</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-[#8a8178] text-[10px] uppercase font-bold tracking-wider mb-1">Reason for applying</p>
+<p class="text-[#dcd6d0] text-sm leading-relaxed line-clamp-3">
+                                Looking to serialize my sci-fi epic. I've heard great things about UJE's community engagement.
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-auto pt-2">
+<button class="col-span-1 px-3 py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 text-sm font-medium transition-colors">
+                                Reject
+                            </button>
+<button class="col-span-1 px-3 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold shadow-lg shadow-primary/10 transition-colors">
+                                Approve
+                            </button>
+<button class="col-span-2 mt-1 py-1.5 text-xs text-[#b3aba2] hover:text-white font-medium flex items-center justify-center gap-1 transition-colors">
+                                View Full Profile <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="flex justify-center py-6">
+<button class="text-[#b3aba2] hover:text-white text-sm font-medium flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-[#35302c] transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+                        Load More Requests
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Retention Analytics - UJE Admin</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d06d11",
+              "background-light": "#f8f7f6",
+              "background-dark": "#221910",
+              "coffee-surface": "#2d241e",
+              "coffee-glass": "rgba(45, 36, 30, 0.7)",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.375rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "2xl": "1rem",
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom Scrollbar for the dark coffee theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221910; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #393028; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d06d11; 
+        }
+        
+        /* Glassmorphism utility class */
+        .glass-panel {
+            background: rgba(45, 36, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="hidden lg:flex w-72 flex-col border-r border-[#393028] bg-[#181411]/90 backdrop-blur-xl relative z-20">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shadow-lg shadow-orange-900/20" data-alt="App logo with abstract book and coffee cup shape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBe_7k_fCBr5ZiRQJQPOgWbF_37KQaPGItNFu5wBHqMd7gANRCTeJfAWxEQj5uZXoSwNiowfaztVhIkabGmQ70JLpI2OG0ZsEAK7hS6zpHcPvvbCOqep5su6tlWeLl8zW0ca7dzr3AhIW9TFjG_SVSL8kNiUPPk3ZO-Ou7mIx7nazQH6WkJTnHh9HWEI3hfsgKwk3bLruMDAy5qmI80qcmmWplUdoMVScX5FX_PNYIa0hjegWh_3t89orbg82Btp1Xb3NfN1vasVnM");'>
+</div>
+<h1 class="text-white text-xl font-bold tracking-tight">UJE Admin</h1>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9aa9d] group-hover:text-primary transition-colors">dashboard</span>
+<p class="text-[#b9aa9d] text-sm font-medium group-hover:text-white transition-colors">Dashboard</p>
+</a>
+<!-- Active State -->
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 border border-primary/20" href="#">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<p class="text-white text-sm font-bold">Analytics</p>
+</a>
+<!-- Submenu -->
+<div class="pl-12 flex flex-col gap-1 mt-1 border-l border-white/10 ml-6">
+<a class="px-4 py-2 text-primary text-sm font-medium relative before:absolute before:-left-[25px] before:top-1/2 before:w-3 before:h-px before:bg-primary" href="#">Retention</a>
+<a class="px-4 py-2 text-[#b9aa9d] hover:text-white text-sm font-medium transition-colors" href="#">Content Perf.</a>
+<a class="px-4 py-2 text-[#b9aa9d] hover:text-white text-sm font-medium transition-colors" href="#">User Growth</a>
+</div>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9aa9d] group-hover:text-primary transition-colors">library_books</span>
+<p class="text-[#b9aa9d] text-sm font-medium group-hover:text-white transition-colors">Content</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9aa9d] group-hover:text-primary transition-colors">group</span>
+<p class="text-[#b9aa9d] text-sm font-medium group-hover:text-white transition-colors">Users</p>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9aa9d] group-hover:text-primary transition-colors">settings</span>
+<p class="text-[#b9aa9d] text-sm font-medium group-hover:text-white transition-colors">Settings</p>
+</a>
+</nav>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-[#393028] to-transparent border border-white/5">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/30" data-alt="User profile picture of an administrator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQRIqkbw-JocMxfhi73i1WxB8fvzmZYj05ozNIaZ_NU5TJJ68sTOPxxR1fSngf7TM2IduFI3_qrgVhsqMphBqd-1Sgbb3oAcq11JrYSZPTcCscJc-XN7ZQiXqC8_RiK4jvLUYGCZ8cxTLvy93vPSLzKt__vCEx5yLQD2WhVfh3q21ODCCHxPcSe1eWfwUjskMvYTqbGnNOQ8l3X6oWZfDjanZX-_zEVVesOFOAQ0j8zyRiQFF1r8NL6_q0_N-EJL4QPSKI10pahn4");'>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-bold">Alex Morgan</p>
+<p class="text-[#b9aa9d] text-xs">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full relative overflow-hidden bg-background-dark">
+<!-- Decorative Gradients -->
+<div class="absolute top-0 left-0 w-full h-96 bg-primary/10 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] translate-y-1/3 pointer-events-none"></div>
+<!-- Top Header -->
+<header class="flex items-center justify-between border-b border-[#393028] px-8 py-5 bg-[#181411]/50 backdrop-blur-md sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<button class="lg:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search Bar -->
+<label class="hidden md:flex flex-col min-w-[300px]">
+<div class="flex w-full items-center rounded-xl bg-[#2d241e] border border-white/5 focus-within:border-primary/50 transition-colors h-10 px-3">
+<span class="material-symbols-outlined text-[#b9aa9d] text-[20px]">search</span>
+<input class="w-full bg-transparent border-none text-white text-sm placeholder:text-[#b9aa9d]/50 focus:ring-0 px-3" placeholder="Search analytics..."/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/5 text-[#b9aa9d] hover:text-white transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border border-[#181411]"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/5 text-[#b9aa9d] hover:text-white transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 custom-scrollbar">
+<!-- Page Heading & Controls -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Retention &amp; Engagement</h2>
+<p class="text-[#b9aa9d] text-base font-light max-w-2xl">Analyze user stickiness, reading streaks, and engagement cohorts.</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2d241e] hover:bg-[#3a2e26] border border-white/5 text-sm text-white transition-all">
+<span>Last 30 Days</span>
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2d241e] hover:bg-[#3a2e26] border border-white/5 text-sm text-white transition-all">
+<span>All Platforms</span>
+<span class="material-symbols-outlined text-[18px]">devices</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20 text-sm font-medium transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export Report
+                        </button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- DAU -->
+<div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/30 transition-all"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<p class="text-[#b9aa9d] text-sm font-medium uppercase tracking-wider">Daily Active Users</p>
+<h3 class="text-3xl font-bold text-white">12,450</h3>
+</div>
+<div class="flex items-center gap-1 text-[#0bda16] bg-[#0bda16]/10 px-2 py-1 rounded-md text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                5.2%
+                            </div>
+</div>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%] rounded-full"></div>
+</div>
+<p class="text-xs text-[#b9aa9d]/60 mt-3">Vs. 11,830 last period</p>
+</div>
+<!-- WAU -->
+<div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<p class="text-[#b9aa9d] text-sm font-medium uppercase tracking-wider">Weekly Active Users</p>
+<h3 class="text-3xl font-bold text-white">45,200</h3>
+</div>
+<div class="flex items-center gap-1 text-[#0bda16] bg-[#0bda16]/10 px-2 py-1 rounded-md text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                1.2%
+                            </div>
+</div>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-blue-500/80 w-[62%] rounded-full"></div>
+</div>
+<p class="text-xs text-[#b9aa9d]/60 mt-3">Vs. 44,600 last period</p>
+</div>
+<!-- MAU -->
+<div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-red-500/10 rounded-full blur-2xl group-hover:bg-red-500/20 transition-all"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<p class="text-[#b9aa9d] text-sm font-medium uppercase tracking-wider">Monthly Active Users</p>
+<h3 class="text-3xl font-bold text-white">110,000</h3>
+</div>
+<div class="flex items-center gap-1 text-[#fa3f38] bg-[#fa3f38]/10 px-2 py-1 rounded-md text-xs font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+                                0.5%
+                            </div>
+</div>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-white/20 w-[88%] rounded-full"></div>
+</div>
+<p class="text-xs text-[#b9aa9d]/60 mt-3">Vs. 110,550 last period</p>
+</div>
+</div>
+<!-- Main Grid Charts -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- Retention Cohort Heatmap -->
+<div class="glass-panel p-6 rounded-2xl flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="text-white font-bold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">grid_on</span>
+                                Retention Cohorts
+                            </h3>
+<button class="text-[#b9aa9d] text-sm hover:text-white transition-colors">View Details</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-center border-collapse min-w-[500px]">
+<thead>
+<tr class="text-[#b9aa9d] text-xs font-medium border-b border-white/5">
+<th class="p-2 text-left w-24 font-normal">Cohort</th>
+<th class="p-2 font-normal">Users</th>
+<th class="p-2 font-normal">Week 0</th>
+<th class="p-2 font-normal">Week 1</th>
+<th class="p-2 font-normal">Week 2</th>
+<th class="p-2 font-normal">Week 3</th>
+<th class="p-2 font-normal">Week 4</th>
+</tr>
+</thead>
+<tbody class="text-xs">
+<tr>
+<td class="p-3 text-left text-white font-medium">Oct 01</td>
+<td class="p-3 text-[#b9aa9d]">1,240</td>
+<td class="p-1"><div class="bg-primary text-white py-1 rounded w-full">100%</div></td>
+<td class="p-1"><div class="bg-primary/80 text-white py-1 rounded w-full">65%</div></td>
+<td class="p-1"><div class="bg-primary/60 text-white py-1 rounded w-full">52%</div></td>
+<td class="p-1"><div class="bg-primary/50 text-white/90 py-1 rounded w-full">48%</div></td>
+<td class="p-1"><div class="bg-primary/40 text-white/80 py-1 rounded w-full">42%</div></td>
+</tr>
+<tr>
+<td class="p-3 text-left text-white font-medium">Oct 08</td>
+<td class="p-3 text-[#b9aa9d]">1,450</td>
+<td class="p-1"><div class="bg-primary text-white py-1 rounded w-full">100%</div></td>
+<td class="p-1"><div class="bg-primary/75 text-white py-1 rounded w-full">62%</div></td>
+<td class="p-1"><div class="bg-primary/55 text-white py-1 rounded w-full">50%</div></td>
+<td class="p-1"><div class="bg-primary/45 text-white/90 py-1 rounded w-full">45%</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+</tr>
+<tr>
+<td class="p-3 text-left text-white font-medium">Oct 15</td>
+<td class="p-3 text-[#b9aa9d]">1,100</td>
+<td class="p-1"><div class="bg-primary text-white py-1 rounded w-full">100%</div></td>
+<td class="p-1"><div class="bg-primary/80 text-white py-1 rounded w-full">68%</div></td>
+<td class="p-1"><div class="bg-primary/65 text-white py-1 rounded w-full">58%</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+</tr>
+<tr>
+<td class="p-3 text-left text-white font-medium">Oct 22</td>
+<td class="p-3 text-[#b9aa9d]">980</td>
+<td class="p-1"><div class="bg-primary text-white py-1 rounded w-full">100%</div></td>
+<td class="p-1"><div class="bg-primary/70 text-white py-1 rounded w-full">59%</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+</tr>
+<tr>
+<td class="p-3 text-left text-white font-medium">Oct 29</td>
+<td class="p-3 text-[#b9aa9d]">1,320</td>
+<td class="p-1"><div class="bg-primary text-white py-1 rounded w-full">100%</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+<td class="p-1"><div class="bg-transparent text-[#b9aa9d] py-1 rounded w-full border border-white/5">--</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Streak Distribution -->
+<div class="glass-panel p-6 rounded-2xl flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="text-white font-bold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_fire_department</span>
+                                Reading Streaks
+                            </h3>
+<div class="flex gap-2">
+<span class="size-3 rounded-full bg-primary/20 border border-primary"></span>
+<span class="text-xs text-[#b9aa9d]">User Count</span>
+</div>
+</div>
+<div class="flex-1 flex items-end justify-between gap-2 md:gap-4 h-[250px] pt-8 px-2 pb-2 relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none z-0 px-2 pb-8 pt-8">
+<div class="w-full h-px bg-white/5 border-t border-dashed border-white/10"></div>
+<div class="w-full h-px bg-white/5 border-t border-dashed border-white/10"></div>
+<div class="w-full h-px bg-white/5 border-t border-dashed border-white/10"></div>
+<div class="w-full h-px bg-white/5 border-t border-dashed border-white/10"></div>
+<div class="w-full h-px bg-white/5 border-t border-dashed border-white/10"></div>
+</div>
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-2 z-10 w-full group cursor-pointer">
+<div class="text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity absolute -mt-6 font-bold">12k</div>
+<div class="w-full max-w-[40px] bg-gradient-to-t from-primary/10 to-primary/40 border-t border-x border-primary/30 rounded-t-sm h-[30%] hover:bg-primary/50 transition-all relative group-hover:shadow-[0_0_15px_rgba(208,109,17,0.3)]"></div>
+<span class="text-xs text-[#b9aa9d] font-medium">1d</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-2 z-10 w-full group cursor-pointer">
+<div class="text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity absolute -mt-6 font-bold">8.5k</div>
+<div class="w-full max-w-[40px] bg-gradient-to-t from-primary/10 to-primary/50 border-t border-x border-primary/40 rounded-t-sm h-[45%] hover:bg-primary/60 transition-all relative group-hover:shadow-[0_0_15px_rgba(208,109,17,0.3)]"></div>
+<span class="text-xs text-[#b9aa9d] font-medium">2d</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-2 z-10 w-full group cursor-pointer">
+<div class="text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity absolute -mt-6 font-bold">5.2k</div>
+<div class="w-full max-w-[40px] bg-gradient-to-t from-primary/10 to-primary/60 border-t border-x border-primary/50 rounded-t-sm h-[25%] hover:bg-primary/70 transition-all relative group-hover:shadow-[0_0_15px_rgba(208,109,17,0.3)]"></div>
+<span class="text-xs text-[#b9aa9d] font-medium">3-6d</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-2 z-10 w-full group cursor-pointer">
+<div class="text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity absolute -mt-6 font-bold">15.4k</div>
+<div class="w-full max-w-[40px] bg-gradient-to-t from-primary/20 to-primary border-t border-x border-primary rounded-t-sm h-[80%] hover:bg-primary transition-all relative group-hover:shadow-[0_0_15px_rgba(208,109,17,0.5)]"></div>
+<span class="text-xs text-[#b9aa9d] font-medium">7-29d</span>
+</div>
+<!-- Bar 5 -->
+<div class="flex flex-col items-center gap-2 z-10 w-full group cursor-pointer">
+<div class="text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity absolute -mt-6 font-bold">3.1k</div>
+<div class="w-full max-w-[40px] bg-gradient-to-t from-primary/10 to-primary/40 border-t border-x border-primary/30 rounded-t-sm h-[15%] hover:bg-primary/50 transition-all relative group-hover:shadow-[0_0_15px_rgba(208,109,17,0.3)]"></div>
+<span class="text-xs text-[#b9aa9d] font-medium">30d+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Engagement Over Time (Full Width) -->
+<div class="glass-panel p-6 rounded-2xl flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col">
+<h3 class="text-white font-bold text-lg">Engagement Trends</h3>
+<p class="text-[#b9aa9d] text-sm">Comparing DAU vs WAU over the last 30 days.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-primary"></span>
+<span class="text-sm text-white">DAU</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-blue-500/50"></span>
+<span class="text-sm text-white">WAU</span>
+</div>
+</div>
+</div>
+<!-- SVG Chart Area -->
+<div class="w-full h-[300px] relative">
+<!-- Y Axis Labels -->
+<div class="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-[#b9aa9d] font-medium pr-2 border-r border-white/5">
+<span>50k</span>
+<span>40k</span>
+<span>30k</span>
+<span>20k</span>
+<span>10k</span>
+<span>0</span>
+</div>
+<!-- Chart Canvas -->
+<div class="absolute left-8 right-0 top-2 bottom-6">
+<!-- Horizontal Guides -->
+<div class="w-full h-full flex flex-col justify-between">
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+</div>
+<!-- SVG Lines -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none">
+<defs>
+<lineargradient id="gradientPrimary" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#d06d11" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#d06d11" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- WAU Line (Blue) -->
+<path d="M0,80 Q100,60 200,90 T400,70 T600,50 T800,60 T1000,40 L1200,45" fill="none" stroke="#3b82f6" stroke-opacity="0.5" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- DAU Area (Orange) -->
+<path d="M0,200 Q150,160 300,190 T600,150 T900,170 L1200,140 V280 H0 Z" fill="url(#gradientPrimary)"></path>
+<!-- DAU Line (Orange) -->
+<path d="M0,200 Q150,160 300,190 T600,150 T900,170 L1200,140" fill="none" filter="drop-shadow(0 0 4px rgba(208,109,17,0.5))" stroke="#d06d11" stroke-linecap="round" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+<!-- Hover Point Simulation -->
+<circle cx="600" cy="150" fill="#181411" r="6" stroke="#d06d11" stroke-width="3"></circle>
+</svg>
+<!-- Tooltip Simulation -->
+<div class="absolute left-1/2 top-[120px] -translate-x-1/2 bg-[#2d241e] border border-white/10 rounded-lg p-2 shadow-xl z-20">
+<p class="text-xs text-[#b9aa9d]">Oct 18</p>
+<p class="text-sm font-bold text-white">18,405 Users</p>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="absolute left-8 right-0 bottom-0 flex justify-between text-xs text-[#b9aa9d] pt-2">
+<span>Oct 01</span>
+<span>Oct 07</span>
+<span>Oct 14</span>
+<span>Oct 21</span>
+<span>Oct 28</span>
+</div>
+</div>
+</div>
+<!-- At Risk Users Table -->
+<div class="glass-panel rounded-2xl overflow-hidden mb-8">
+<div class="p-6 border-b border-white/5 flex items-center justify-between">
+<div>
+<h3 class="text-white font-bold text-lg">At Risk Users</h3>
+<p class="text-[#b9aa9d] text-sm">High-value users with dropping engagement in last 7 days.</p>
+</div>
+<button class="bg-[#393028] hover:bg-[#4a3e35] text-white px-4 py-2 rounded-lg text-sm transition-colors border border-white/5">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#2d241e]/50 text-xs uppercase text-[#b9aa9d] font-medium">
+<tr>
+<th class="p-4">User</th>
+<th class="p-4">Last Active</th>
+<th class="p-4">Avg. Read Time</th>
+<th class="p-4">Streak Status</th>
+<th class="p-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 text-sm">
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOQN_sRmUGsxBWpsbqoLbPRlHC0Y8Ht2ZRIRkVGrxu7ynZU74VKJqgAuXf6mF-6mBIH8ZqGW9mMzFlKDAQW5aO3Wp5Lt9-hr0zAVrAlNi9zLYcm6_kGYzUTgmVgcVQhzWtS_0MXudbGFoleIjUzn3ZPTUE6U45TqMavh7Kw2_EONC5TaTL3N9O6Udq-JC2hiqeLeexSXlnwCG7Cxy6g6CiGWOKfM0Xr6q28tvHqKKJAIaWt0R04BCYy5p0cdp8_rjw-M6D8OYD8aI");'></div>
+<div>
+<p class="text-white font-medium">Sarah Jenkins</p>
+<p class="text-[#b9aa9d] text-xs">sarah.j@example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-[#b9aa9d]">5 days ago</td>
+<td class="p-4 text-white">45 mins/day</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-medium border border-red-500/20">
+<span class="size-1.5 rounded-full bg-red-500"></span>
+                                            Broken (was 42d)
+                                        </span>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-white transition-colors text-xs font-bold border border-primary/30 hover:bg-primary px-3 py-1.5 rounded">
+                                            Send Nudge
+                                        </button>
+</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDDaEwDByFKhXFY56HtpaCU3UTXSVt83ThDNX40MgQ2DbGnMr9VhHlkwgBhXB9FSEFVYjd5deVywZBjTV3nKXX0fdPnA0qaT-LRfb5Fo68TUixUHEp43toqfFF_SXQ6rIUoweXFHZvAce0I7FZlxS2GNtiPHvGUskFDeHfV7y-3v52X-ku6bevOM4djJJ6ZdSrPN9DMpryzkdGtXMJkUAcrTrfqlfAg0d19G8pGvM6CGDJ-G1VPqmze3fnCdAzrAb0zp7Od4-XLdfY");'></div>
+<div>
+<p class="text-white font-medium">Michael Chen</p>
+<p class="text-[#b9aa9d] text-xs">m.chen88@example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-[#b9aa9d]">3 days ago</td>
+<td class="p-4 text-white">120 mins/day</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-medium border border-orange-500/20">
+<span class="size-1.5 rounded-full bg-orange-500"></span>
+                                            At Risk (102d)
+                                        </span>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-white transition-colors text-xs font-bold border border-primary/30 hover:bg-primary px-3 py-1.5 rounded">
+                                            Send Nudge
+                                        </button>
+</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="User avatar 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDeMLgAklh4E0qndpZDW8DK9AAJTsduklE1NhLPUQO9sx0NEOmtgcaq_Nxr8wpcyexhQHZaVXkCrkacacedq8Yjq6krwYjA4y2k0yLNwSLZtqXhsFWViK6cu79Ef8nMYK81a7796dPRbhicijg_xYS1tTK9td9yQQlNiE57hvaFDXxb3JBLS8TiY5YQq3BUb8cMmPMkhsvzT_BiKIRWnsk3T5hIfnduFgX57PNpAjyxjZvqO8PmxOooBGNDyxjyzqie_vESmce2EJc");'></div>
+<div>
+<p class="text-white font-medium">David Ross</p>
+<p class="text-[#b9aa9d] text-xs">d.ross@example.com</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-[#b9aa9d]">6 days ago</td>
+<td class="p-4 text-white">30 mins/day</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-medium border border-red-500/20">
+<span class="size-1.5 rounded-full bg-red-500"></span>
+                                            Broken (was 15d)
+                                        </span>
+</td>
+<td class="p-4 text-right">
+<button class="text-primary hover:text-white transition-colors text-xs font-bold border border-primary/30 hover:bg-primary px-3 py-1.5 rounded">
+                                            Send Nudge
+                                        </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

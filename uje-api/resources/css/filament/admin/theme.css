@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind variants;
+@import '../../../../vendor/filament/filament/resources/css/base.css';
+
+@config 'tailwind.config.js';
+
+/* UJE Admin Panel - Custom Dark Coffee Theme */
+
+:root {
+    --uje-primary: #a76e39;
+    --uje-primary-light: #c68e59;
+    --uje-background: #161412;
+    --uje-surface: #1e1914;
+    --uje-surface-light: #25201c;
+    --uje-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Dark mode body */
+.dark {
+    --primary-50: 251 240 230;
+    --primary-100: 245 220 194;
+    --primary-200: 230 185 140;
+    --primary-300: 215 150 100;
+    --primary-400: 198 142 89;
+    --primary-500: 167 110 57;
+    --primary-600: 140 92 48;
+    --primary-700: 112 74 38;
+    --primary-800: 84 55 29;
+    --primary-900: 56 37 19;
+    --primary-950: 28 18 10;
+}
+
+/* Glassmorphism panel effect */
+.fi-topbar,
+.fi-sidebar {
+    background: rgba(22, 20, 18, 0.9) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.fi-sidebar {
+    border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e1914;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #35302c;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a76e39;
+}
+
+/* Glass panel utility */
+.glass-panel {
+    background-color: rgba(30, 25, 20, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+}
+
+/* Stat card styling */
+.fi-wi-stats-overview-stat {
+    background-color: rgba(30, 25, 20, 0.6) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0.75rem !important;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    border-color: rgba(167, 110, 57, 0.3) !important;
+}
+
+/* Navigation active state */
+.fi-sidebar-item-active {
+    background: rgba(167, 110, 57, 0.2) !important;
+    border: 1px solid rgba(167, 110, 57, 0.1) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-label {
+    color: #a76e39 !important;
+    font-weight: 600 !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-icon {
+    color: #a76e39 !important;
+}
+
+/* Logo area */
+.fi-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Table styling */
+.fi-ta-table {
+    background: rgba(30, 25, 20, 0.6) !important;
+}
+
+.fi-ta-row:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Widget cards */
+.fi-wi-widget {
+    background: rgba(30, 25, 20, 0.6) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0.75rem !important;
+}
+
+/* Chart container */
+.fi-wi-chart {
+    background: rgba(30, 25, 20, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0.75rem !important;
+}
+
+/* Badges */
+.fi-badge {
+    font-weight: 500;
+}
+
+/* Main content area */
+.fi-main {
+    background: linear-gradient(135deg, #161412 0%, #1a1612 50%, #0f0e0d 100%) !important;
+}
+
+/* Header breadcrumb */
+.fi-breadcrumbs {
+    color: #9ca3af;
+}
+
+.fi-breadcrumbs-item-label {
+    color: #9ca3af;
+}
+
+/* Section headers */
+.fi-section-header-heading {
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
+}

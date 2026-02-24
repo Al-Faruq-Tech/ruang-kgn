@@ -1,0 +1,18 @@
+nohup: ignoring input
+
+> ruangkgn-admin@1.0.0 dev
+> vite
+
+
+  VITE v5.4.21  ready in 1134 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+11:17:04 AM [vite] hmr update /src/pages/Giving.jsx, /src/index.css
+11:18:00 AM [vite] hmr update /src/pages/Giving.jsx, /src/index.css
+11:21:08 AM [vite] hmr update /src/pages/Reports.jsx, /src/index.css
+11:22:13 AM [vite] hmr update /src/components/HelpModal.jsx, /src/index.css
+11:22:18 AM [vite] hmr update /src/pages/Giving.jsx, /src/index.css
+11:24:19 AM [vite] hmr update /src/pages/Contests.jsx, /src/index.css
+11:25:33 AM [vite] hmr update /src/pages/Discussions.jsx, /src/index.css
+11:28:00 AM [vite] hmr update /src/components/NotificationDropdown.jsx, /src/index.css

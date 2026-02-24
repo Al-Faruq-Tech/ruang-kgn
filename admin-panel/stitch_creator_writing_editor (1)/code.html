@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Publication Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D97706", // Amber/Orange color from screenshot
+                        "primary-dark": "#B45309",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111827",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F3F4F6",
+                        "text-muted-light": "#6B7280",
+                        "text-muted-dark": "#9CA3AF",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem", // 12px for modern feel
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-sans text-text-light dark:text-text-dark antialiased transition-colors duration-200 min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-border-light dark:border-border-dark px-4 py-3 flex items-center justify-between">
+<button class="p-2 -ml-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-text-light dark:text-text-dark">
+<span class="material-icons-round text-2xl">arrow_back</span>
+</button>
+<h1 class="text-lg font-semibold text-text-light dark:text-text-dark">Editor</h1>
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-text-light dark:text-text-dark">
+<span class="material-icons-round text-2xl">visibility</span>
+</button>
+<button class="bg-primary hover:bg-primary-dark text-white px-4 py-1.5 rounded-full text-sm font-medium transition-colors shadow-sm">
+                Publikasi
+            </button>
+<button class="p-2 -mr-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-text-light dark:text-text-dark">
+<span class="material-icons-round text-2xl">more_vert</span>
+</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col px-5 pt-6 pb-32 max-w-lg mx-auto w-full">
+<div class="flex items-center space-x-2 mb-4">
+<span class="bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-[10px] font-bold px-1.5 py-0.5 rounded">NEW</span>
+<span class="text-sm text-text-muted-light dark:text-text-muted-dark">Draft baru</span>
+</div>
+<input class="w-full bg-transparent border-none text-3xl font-bold placeholder-gray-300 dark:placeholder-gray-600 text-text-light dark:text-text-dark focus:ring-0 px-0 mb-6 leading-tight" placeholder="Judul tulisan Anda..." type="text"/>
+<div class="flex flex-wrap gap-2 mb-6 overflow-x-auto no-scrollbar pb-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">format_bold</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">format_italic</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">format_underlined</span>
+</button>
+<div class="w-px h-10 bg-border-light dark:bg-border-dark mx-1"></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">add_photo_alternate</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">link</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">format_align_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">format_list_bulleted</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-lg">format_quote</span>
+</button>
+</div>
+<div class="flex-grow space-y-4">
+<p class="text-lg text-text-muted-light dark:text-text-muted-dark">Mulai menulis cerita Anda di sini...</p>
+<p class="text-base text-gray-400 dark:text-gray-500 leading-relaxed">
+                Tips: Gunakan paragraf pendek untuk keterbacaan yang lebih baik. Cerita yang menarik biasanya memiliki pembukaan yang kuat dan karakter yang relatable.
+            </p>
+</div>
+<div class="grid grid-cols-3 gap-4 mt-12 mb-8 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-border-light dark:border-border-dark">
+<div class="text-center">
+<span class="block text-xl font-bold text-primary">0</span>
+<span class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase tracking-wide">Kata</span>
+</div>
+<div class="text-center border-l border-r border-border-light dark:border-border-dark">
+<span class="block text-xl font-bold text-primary">0</span>
+<span class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase tracking-wide">Karakter</span>
+</div>
+<div class="text-center">
+<span class="block text-xl font-bold text-primary">1</span>
+<span class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase tracking-wide">Menit baca</span>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 bg-surface-light dark:bg-surface-dark rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,0.12)] border-t border-border-light dark:border-border-dark z-40 transform transition-transform duration-300">
+<div class="w-full flex justify-center pt-3 pb-1">
+<div class="w-12 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
+</div>
+<div class="px-6 pb-8 pt-2">
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-primary">
+<span class="material-icons-round text-xl">settings</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-text-light dark:text-text-dark">Pengaturan Publikasi</h2>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Atur akses pembaca karya Anda</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="relative group flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-primary bg-orange-50 dark:bg-primary/10 transition-all duration-200">
+<div class="w-10 h-10 rounded-full bg-white dark:bg-surface-dark shadow-sm flex items-center justify-center mb-2 text-primary group-hover:scale-110 transition-transform">
+<span class="material-icons-round">lock_open</span>
+</div>
+<span class="text-sm font-semibold text-primary">Gratis</span>
+<div class="absolute top-2 right-2 w-4 h-4 bg-primary rounded-full flex items-center justify-center">
+<span class="material-icons-round text-white text-[10px] font-bold">check</span>
+</div>
+</button>
+<button class="relative group flex flex-col items-center justify-center p-4 rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200">
+<div class="absolute -top-2.5 left-1/2 transform -translate-x-1/2 bg-primary text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                        POPULER
+                    </div>
+<div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center mb-2 text-gray-500 dark:text-gray-400 group-hover:scale-110 transition-transform">
+<span class="material-icons-round">book</span> 
+</div>
+<span class="text-sm font-medium text-text-muted-light dark:text-text-muted-dark">Freemium</span>
+</button>
+<button class="relative group flex flex-col items-center justify-center p-4 rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200">
+<div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center mb-2 text-gray-500 dark:text-gray-400 group-hover:scale-110 transition-transform">
+<span class="material-icons-round">diamond</span>
+</div>
+<span class="text-sm font-medium text-text-muted-light dark:text-text-muted-dark">Premium</span>
+</button>
+</div>
+<div class="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-900/30 flex items-start gap-3">
+<span class="material-icons-round text-blue-500 text-sm mt-0.5">info</span>
+<p class="text-xs text-blue-800 dark:text-blue-200 leading-relaxed">
+                    Karya ini dapat dibaca oleh semua orang tanpa biaya. Cocok untuk membangun audiens baru.
+                </p>
+</div>
+<button class="w-full mt-6 bg-primary hover:bg-primary-dark text-white font-medium py-3.5 rounded-xl shadow-md shadow-orange-500/20 transition-all active:scale-[0.98]">
+                Simpan Pengaturan
+            </button>
+</div>
+</div>
+<div class="fixed inset-0 bg-black/20 dark:bg-black/50 z-30 pointer-events-none backdrop-blur-[1px]"></div>
+
+</body></html>

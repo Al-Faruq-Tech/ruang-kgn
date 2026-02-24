@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UJE Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a76e39",
+                        "primary-light": "#c68e59",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#161412", // Deep coffee/charcoal
+                        "surface-dark": "#1e1914", // Slightly lighter coffee
+                        "surface-glass": "rgba(30, 25, 20, 0.6)",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1914; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #35302c; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a76e39; 
+        }
+        .glass-panel {
+            background-color: rgba(30, 25, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="w-64 h-full flex flex-col shrink-0 glass-panel border-r-0 border-r-white/5 z-20 hidden md:flex">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-3xl">local_cafe</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold leading-none tracking-tight">UJE Admin</h1>
+<p class="text-gray-400 text-xs font-medium mt-1">Reading Ecosystem</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-4 py-4 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/20 text-primary border border-primary/10 shadow-sm transition-all group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-sm font-medium">Books</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-sm font-medium">Quests</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<div class="my-2 border-t border-white/5"></div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/5">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 cursor-pointer transition-colors">
+<div class="w-8 h-8 rounded-full bg-cover bg-center border border-white/10" data-alt="Administrator profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyjkjF9GZNhqkBaRR7GakCoGd9gUbpWXpBwxmbI-kmSzA2iK-4e8sDhhgs9-FTLA3lsHFxkDptTeH2rPPdxZCe3YuHtegDC6hctb1uoBGsNQ5_P_pmTQYLJKXDEtMgWUWG9diCm9cxFhk3YQUrEX3lwTwKy99BD9UfjZCnlls1o4sf9PdLzsqedQFgBLEl1wzSegVariyGtvp-YG2K9D3QmLn9kMbWT9NTZN-kIq-L6bDAniXv4EejAjs9Gwcf7tELgnQEzRhzagg');"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-sm font-medium text-white truncate">Admin User</p>
+<p class="text-xs text-gray-500 truncate">admin@uje.app</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 flex flex-col h-full relative overflow-hidden bg-gradient-to-br from-background-dark via-[#1a1612] to-[#0f0e0d]">
+<!-- Top Navigation -->
+<header class="h-16 flex items-center justify-between px-6 md:px-8 border-b border-white/5 bg-[#161412]/80 backdrop-blur-md shrink-0 z-10">
+<div class="flex items-center gap-4 md:hidden">
+<button class="text-white p-1">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-lg font-bold">Dashboard</span>
+</div>
+<div class="hidden md:flex items-center text-sm text-gray-400">
+<span class="hover:text-white cursor-pointer transition-colors">Home</span>
+<span class="material-symbols-outlined text-xs mx-2">chevron_right</span>
+<span class="text-primary font-medium">Overview</span>
+</div>
+<div class="flex items-center gap-4 md:gap-6">
+<!-- Search -->
+<div class="hidden md:flex items-center bg-[#25201c] border border-white/5 rounded-full px-3 py-1.5 w-64 focus-within:ring-1 focus-within:ring-primary/50 transition-all">
+<span class="material-symbols-outlined text-gray-500 text-[20px]">search</span>
+<input class="bg-transparent border-none text-sm text-white placeholder-gray-500 focus:ring-0 w-full ml-2" placeholder="Search..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="relative p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-[#161412]"></span>
+</button>
+<button class="p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8">
+<!-- Welcome Banner -->
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl font-bold text-white tracking-tight">Good Morning, Admin</h2>
+<p class="text-gray-400 text-base">Here is what’s happening in the UJE ecosystem today.</p>
+</div>
+<!-- KPI Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Total Users -->
+<div class="glass-panel p-5 rounded-xl flex flex-col gap-4 hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-[#0bda16] text-xs font-medium flex items-center bg-[#0bda16]/10 px-2 py-1 rounded-full">+5%</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">Total Users</p>
+<p class="text-2xl font-bold text-white mt-1 group-hover:text-primary-light transition-colors">12,450</p>
+</div>
+</div>
+<!-- Total Books -->
+<div class="glass-panel p-5 rounded-xl flex flex-col gap-4 hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start">
+<div class="bg-blue-500/20 p-2 rounded-lg text-blue-400">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<span class="text-[#0bda16] text-xs font-medium flex items-center bg-[#0bda16]/10 px-2 py-1 rounded-full">+12</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">Total Books</p>
+<p class="text-2xl font-bold text-white mt-1 group-hover:text-blue-400 transition-colors">840</p>
+</div>
+</div>
+<!-- Revenue -->
+<div class="glass-panel p-5 rounded-xl flex flex-col gap-4 hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start">
+<div class="bg-green-500/20 p-2 rounded-lg text-green-400">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-[#0bda16] text-xs font-medium flex items-center bg-[#0bda16]/10 px-2 py-1 rounded-full">+2.4%</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">Total Revenue</p>
+<p class="text-2xl font-bold text-white mt-1 group-hover:text-green-400 transition-colors">$4,320</p>
+</div>
+</div>
+<!-- Active Streaks -->
+<div class="glass-panel p-5 rounded-xl flex flex-col gap-4 hover:border-primary/30 transition-colors group">
+<div class="flex justify-between items-start">
+<div class="bg-orange-500/20 p-2 rounded-lg text-orange-400">
+<span class="material-symbols-outlined">local_fire_department</span>
+</div>
+<span class="text-[#0bda16] text-xs font-medium flex items-center bg-[#0bda16]/10 px-2 py-1 rounded-full">+10%</span>
+</div>
+<div>
+<p class="text-gray-400 text-sm font-medium">Active Streaks</p>
+<p class="text-2xl font-bold text-white mt-1 group-hover:text-orange-400 transition-colors">890</p>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column (Chart + Table) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-6">
+<!-- Reading Activity Chart -->
+<div class="glass-panel rounded-xl p-6 min-h-[360px] flex flex-col relative overflow-hidden">
+<div class="flex items-center justify-between mb-6 z-10 relative">
+<h3 class="text-lg font-bold text-white">Reading Activity</h3>
+<select class="bg-[#2a241f] text-xs text-gray-300 border border-white/10 rounded-lg px-3 py-1.5 focus:outline-none focus:border-primary">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+</select>
+</div>
+<!-- Simulated Chart Area -->
+<div class="flex-1 w-full h-full relative flex items-end justify-between gap-1 px-2 pt-10">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10 pb-8 pt-16">
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+</div>
+<!-- SVG Line Chart Simulation -->
+<svg class="absolute inset-0 w-full h-full pb-8 pt-16 pointer-events-none" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#a76e39" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#a76e39" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 C10,75 15,60 25,65 C35,70 40,50 50,45 C60,40 65,30 75,35 C85,40 90,20 100,25 V100 H0 Z" fill="url(#chartGradient)"></path>
+<path d="M0,80 C10,75 15,60 25,65 C35,70 40,50 50,45 C60,40 65,30 75,35 C85,40 90,20 100,25" fill="none" stroke="#a76e39" stroke-linecap="round" stroke-width="0.5"></path>
+</svg>
+<!-- X Axis Labels -->
+<div class="absolute bottom-0 left-0 right-0 flex justify-between text-[10px] text-gray-500 font-medium px-2">
+<span>Aug 01</span>
+<span>Aug 05</span>
+<span>Aug 10</span>
+<span>Aug 15</span>
+<span>Aug 20</span>
+<span>Aug 25</span>
+<span>Aug 30</span>
+</div>
+</div>
+</div>
+<!-- Top Books Table -->
+<div class="glass-panel rounded-xl p-0 overflow-hidden">
+<div class="p-6 border-b border-white/5 flex justify-between items-center">
+<h3 class="text-lg font-bold text-white">Top Books This Week</h3>
+<button class="text-xs text-primary font-semibold hover:text-primary-light transition-colors">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-gray-500 text-xs uppercase tracking-wider border-b border-white/5">
+<th class="px-6 py-4 font-medium">Book Info</th>
+<th class="px-6 py-4 font-medium">Category</th>
+<th class="px-6 py-4 font-medium text-right">Reads</th>
+<th class="px-6 py-4 font-medium text-right">Status</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-10 h-14 bg-gray-700 rounded bg-cover bg-center shadow-md" data-alt="Cover of The Coffee Brewer" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAEruFeUh7aDmucVd3NoyiGevKO-ZyXBpMES-Xa8ZEF5sEnxYK_yD00KKEImEzkJzKFVOdN38V9SqE5PBgxhSPClF8AOvBoaxHadYVkaTDbiVJI55LaY-aKA5cjPWszpIIJuucSk-gikkdNoYP7yQrtoakei-8z9Zjk0k3sZP6PibZdk9XkXaHO8HwwocMNhPZXSBv7EiQLY72Fon2R9c1DvG7vrbwa30pRtq2l_L04k0kZOOPSaycs1wyKo4H_NSi12Ft76svIQ8');"></div>
+<div class="flex flex-col">
+<span class="text-white font-medium group-hover:text-primary transition-colors">The Coffee Brewer</span>
+<span class="text-gray-500 text-xs">J.K. Beans</span>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-400">Non-Fiction</td>
+<td class="px-6 py-4 text-right text-white font-semibold">1,240</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500/10 text-green-500">Trending</span>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-10 h-14 bg-gray-700 rounded bg-cover bg-center shadow-md" data-alt="Cover of Midnight Roast" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAV2BjanqYKATvqEyFwYVFmClQqe0f5IMCteaQZO8T4QFFDo75d6B_28CfxGLWVjdkpwlhOSW111MF-lfa071MKtlNHiVLM8f4DCK6HcQv2lGnvMSuWjUQ-RQNwplZONwl7_s1iOmrtldqHU4rkLhYmN82v9DoSIrE_4uIEtG2ukxGH6b7QYgSC1DPgq2nKcxLjRuf7RUNoG_T9aVtd2Hx2912KOaPdK-1cEuGNwNioU77aBI_k0dRdYSUiAaLJzlMqwHda8VeEoOk');"></div>
+<div class="flex flex-col">
+<span class="text-white font-medium group-hover:text-primary transition-colors">Midnight Roast</span>
+<span class="text-gray-500 text-xs">A. Barista</span>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-400">Fiction</td>
+<td class="px-6 py-4 text-right text-white font-semibold">982</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-500/10 text-blue-500">Stable</span>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors group">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-10 h-14 bg-gray-700 rounded bg-cover bg-center shadow-md" data-alt="Cover of Latte Art Mastery" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAw4uVV2t6GOwMIujbUv1bc8ak8RBSCTCl_Kh7F5e3tRoU6Ymob-icprg_l3VoTB6H-VFhjeWsifQTa_sOHf_O3bG7W2Pb6g6DPjFEFZRHPhNe5qpxVCnd-70mVCiy7tUiEbA0V4sZ0_Q44kapJhO6o0wGERrzF-e2wFC473yfWjY3oAep2XtFasa1_MtYC_aSu5TbJSi0D8O0gZHB6oJj2hdcNaBuw1DWsZHsJ1GUYVAI7cZ_kpX8HpUi68YoYwtixoIR_A73su8');"></div>
+<div class="flex flex-col">
+<span class="text-white font-medium group-hover:text-primary transition-colors">Latte Art Mastery</span>
+<span class="text-gray-500 text-xs">M. Foam</span>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-400">Educational</td>
+<td class="px-6 py-4 text-right text-white font-semibold">756</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-orange-500/10 text-orange-500">New</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (Donut + List) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Quest Completion Rate -->
+<div class="glass-panel rounded-xl p-6 flex flex-col items-center">
+<h3 class="text-lg font-bold text-white mb-6 self-start w-full">Quest Completion</h3>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- CSS Conic Gradient Donut -->
+<div class="absolute inset-0 rounded-full" style="background: conic-gradient(#a76e39 0% 75%, #35302c 75% 100%);"></div>
+<!-- Inner mask -->
+<div class="absolute inset-4 bg-[#231e1a] rounded-full flex flex-col items-center justify-center">
+<span class="text-3xl font-bold text-white">75%</span>
+<span class="text-xs text-gray-400">Completed</span>
+</div>
+</div>
+<div class="flex items-center gap-6 mt-6 w-full justify-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs text-gray-400">Completed</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#35302c]"></div>
+<span class="text-xs text-gray-400">Abandoned</span>
+</div>
+</div>
+</div>
+<!-- Pending Actions -->
+<div class="glass-panel rounded-xl p-6 flex-1">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-bold text-white">Pending Actions</h3>
+<span class="bg-red-500/20 text-red-400 text-[10px] font-bold px-2 py-0.5 rounded-full">3</span>
+</div>
+</div>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-semibold text-primary uppercase">Book Submission</span>
+<span class="text-[10px] text-gray-500">2h ago</span>
+</div>
+<p class="text-sm text-white mb-3">User "JohnDoe" submitted "The Art of Coffee".</p>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 rounded bg-primary hover:bg-primary-light text-xs font-medium text-white transition-colors">Review</button>
+<button class="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-xs font-medium text-gray-300 transition-colors">Dismiss</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-semibold text-red-400 uppercase">User Report</span>
+<span class="text-[10px] text-gray-500">5h ago</span>
+</div>
+<p class="text-sm text-white mb-3">Comment flagged for inappropriate content.</p>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors">View Report</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-semibold text-blue-400 uppercase">System</span>
+<span class="text-[10px] text-gray-500">1d ago</span>
+</div>
+<p class="text-sm text-white mb-3">Weekly backup pending approval.</p>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 rounded bg-primary hover:bg-primary-light text-xs font-medium text-white transition-colors">Approve</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-8 border-t border-white/5 pt-6 pb-2 text-center text-xs text-gray-600">
+                    © 2023 UJE Reading App. All rights reserved. Version 1.0.0
+                </footer>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,158 @@
+[
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_splash_image.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/splash_image.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/xml_network_security_config.xml.flat",
+        "source": "com.ujereading.app-main-80:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_newsreader_regular.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/newsreader_regular.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_img_series_banner.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/img_series_banner.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_img_book_cover_coffee.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/img_book_cover_coffee.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_img_avatar_placeholder.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/img_avatar_placeholder.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_manrope_extrabold.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/manrope_extrabold.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_facebook.xml.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_facebook.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_login_arrow.xml.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_login_arrow.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_manrope_bold.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/manrope_bold.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_coffee_bean.xml.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_coffee_bean.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_launcher_foreground_content.xml.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_launcher_foreground_content.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_plusjakartasans_bold.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/plusjakartasans_bold.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_brand_icon.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_brand_icon.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_lock_reset.xml.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_lock_reset.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_manrope_semibold.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/manrope_semibold.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_manrope_regular.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/manrope_regular.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_plusjakartasans_medium.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/plusjakartasans_medium.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_img_book_cover_sea.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/img_book_cover_sea.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_launcher_background_content.xml.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_launcher_background_content.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_onboarding_illustration.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/onboarding_illustration.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_google.xml.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_google.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_manrope_medium.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/manrope_medium.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_plusjakartasans_regular.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/plusjakartasans_regular.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_plusjakartasans_extrabold.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/plusjakartasans_extrabold.ttf"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/drawable_ic_launcher_foreground.png.flat",
+        "source": "com.ujereading.app-main-80:/drawable/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.ujereading.app-main-80:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.ujereading.app-debug-78:/font_plusjakartasans_semibold.ttf.flat",
+        "source": "com.ujereading.app-main-80:/font/plusjakartasans_semibold.ttf"
+    }
+]

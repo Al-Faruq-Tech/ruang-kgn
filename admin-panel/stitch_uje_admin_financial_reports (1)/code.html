@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Report Summary - UJE Reading Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bd580f",
+                        "primary-hover": "#a34608",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221810",
+                        "surface-dark": "#1e1611",
+                        "glass-dark": "rgba(30, 22, 17, 0.7)",
+                        "glass-border": "rgba(189, 88, 15, 0.2)"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(34, 24, 16, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(189, 88, 15, 0.15);
+        }
+        
+        .glass-header {
+            background: rgba(34, 24, 16, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(189, 88, 15, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#181411] dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 h-full hidden md:flex flex-col border-r border-[#392f28] glass-header z-20">
+<div class="flex flex-col h-full justify-between p-4">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 border border-primary/30" data-alt="UJE Reading Logo abstract coffee bean shape" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAKIt_QdQowRJ58uYWtSWeCQfn7B9YMDOxZPVxWNhtO6K16FTFB7m8tbb6jaIlYNSGHeiAStJAkXx_TmmdXjmgrEqx3QDNoOBzN11JbpuNXcASn4hkS6rkj9Hb78JHWcorM_TI0Jp8lGVqiNwV2_SOW7MHBIKVZ1palAQJCP4uQBsLWcjx6_rl3la2301EDFJXnRLFsA-UxtJ6aGsV9YJSzyZ5MYg15nAXz2kIVeqv9GPy9p9CMRXVCUNMM18bA6FOAqv0WSl4vD1c");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-tight">UJE Reading</h1>
+<p class="text-[#b9a89d] text-xs font-normal">Admin Panel</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9a89d] group-hover:text-primary">dashboard</span>
+<span class="text-[#b9a89d] group-hover:text-white text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9a89d] group-hover:text-primary">group</span>
+<span class="text-[#b9a89d] group-hover:text-white text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9a89d] group-hover:text-primary">article</span>
+<span class="text-[#b9a89d] group-hover:text-white text-sm font-medium">Content</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 border border-primary/20" href="#">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<span class="text-white text-sm font-medium">Analytics &amp; Reporting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#b9a89d] group-hover:text-primary">settings</span>
+<span class="text-[#b9a89d] group-hover:text-white text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom User Profile -->
+<div class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[#392f28] cursor-pointer transition-colors mt-auto">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-8 w-8" data-alt="Admin user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJe0h--rzVdUqhXjZ-YHhLIkWvQVh_OWtCnrl7rqqSn0wtfJHlWdm4FJZSO3JQ8pnAIDPidroO-WgIlflCAZQOWAS-LmHVcVmks5o7gFX2_vbiKfOJ9mkG_kxOF20VyyivXE1zgfpiLOHJ-yotMD8A4Tem5IhOnjXlwQsDwZRvFTho-ka_XhJaAUucbV1VBougRL2ItAbX91aY900bDQUPu5pA2IVpPukGTqKRhU8bZAo8Zkdc7217KJ-qTZ0Krl08LVvjnbjsuxc");'></div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-medium leading-none">Alex Morgan</p>
+<p class="text-[#b9a89d] text-xs mt-1">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full relative overflow-hidden bg-[url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&amp;w=2000&amp;auto=format&amp;fit=crop')] bg-cover bg-center" data-alt="Abstract coffee beans background pattern dark">
+<!-- Overlay to darken background image -->
+<div class="absolute inset-0 bg-background-dark/95 z-0"></div>
+<!-- TopNavBar -->
+<header class="relative z-10 flex items-center justify-between px-6 py-4 glass-header">
+<div class="flex items-center gap-4 text-white">
+<button class="md:hidden p-1 text-[#b9a89d]">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="p-2 bg-primary/20 rounded-lg text-primary">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<div>
+<h2 class="text-white text-lg font-bold leading-tight">Financial Overview</h2>
+<p class="text-[#b9a89d] text-xs">Real-time economic data</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="hidden md:flex items-center relative">
+<span class="material-symbols-outlined absolute left-3 text-[#b9a89d] text-[20px]">search</span>
+<input class="bg-[#392f28]/50 border border-[#54453b] rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder-[#b9a89d] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64" placeholder="Search reports..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="p-2 text-[#b9a89d] hover:text-white hover:bg-[#392f28] rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full border border-[#181411]"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="relative z-10 flex-1 overflow-y-auto p-6 scrollbar-hide">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-6">
+<!-- Page Heading & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h3 class="text-white text-3xl font-bold tracking-tight">Financial Report</h3>
+<p class="text-[#b9a89d] text-sm">Summary of economic activity, revenue, and virtual currency flow.</p>
+</div>
+<div class="flex items-center gap-3">
+<!-- Date Range Picker Mockup -->
+<div class="flex items-center bg-[#27201c]/80 border border-[#54453b] rounded-lg px-3 py-2 cursor-pointer hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-[#b9a89d] text-sm mr-2">calendar_today</span>
+<span class="text-white text-sm font-medium">Last 30 Days</span>
+<span class="material-symbols-outlined text-[#b9a89d] text-sm ml-2">expand_more</span>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white text-sm font-bold px-4 py-2 rounded-lg transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- KPI Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Stat 1 -->
+<div class="glass-panel p-5 rounded-xl flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 bg-[#392f28]/50 rounded-lg text-primary border border-primary/20">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="flex items-center text-[#0bda16] text-xs font-medium bg-[#0bda16]/10 px-2 py-1 rounded-full border border-[#0bda16]/20">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span>
+                                    +12%
+                                </span>
+</div>
+<div class="relative z-10">
+<p class="text-[#b9a89d] text-sm font-medium">Total Revenue</p>
+<p class="text-white text-2xl font-bold mt-1">$12,450.00</p>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="glass-panel p-5 rounded-xl flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 bg-[#392f28]/50 rounded-lg text-blue-400 border border-blue-400/20">
+<span class="material-symbols-outlined">monetization_on</span>
+</div>
+<span class="flex items-center text-[#0bda16] text-xs font-medium bg-[#0bda16]/10 px-2 py-1 rounded-full border border-[#0bda16]/20">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span>
+                                    +5%
+                                </span>
+</div>
+<div class="relative z-10">
+<p class="text-[#b9a89d] text-sm font-medium">Coins in Circulation</p>
+<p class="text-white text-2xl font-bold mt-1">540,000</p>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="glass-panel p-5 rounded-xl flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-yellow-500/10 rounded-full blur-2xl group-hover:bg-yellow-500/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 bg-[#392f28]/50 rounded-lg text-yellow-400 border border-yellow-400/20">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<span class="flex items-center text-[#fa3f38] text-xs font-medium bg-[#fa3f38]/10 px-2 py-1 rounded-full border border-[#fa3f38]/20">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_down</span>
+                                    -1.2%
+                                </span>
+</div>
+<div class="relative z-10">
+<p class="text-[#b9a89d] text-sm font-medium">Avg Purchase Value</p>
+<p class="text-white text-2xl font-bold mt-1">$15.50</p>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="glass-panel p-5 rounded-xl flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 bg-[#392f28]/50 rounded-lg text-purple-400 border border-purple-400/20">
+<span class="material-symbols-outlined">loyalty</span>
+</div>
+<span class="flex items-center text-[#0bda16] text-xs font-medium bg-[#0bda16]/10 px-2 py-1 rounded-full border border-[#0bda16]/20">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_up</span>
+                                    +8%
+                                </span>
+</div>
+<div class="relative z-10">
+<p class="text-[#b9a89d] text-sm font-medium">Points (Dist. / Red.)</p>
+<p class="text-white text-2xl font-bold mt-1">10k <span class="text-[#b9a89d] text-lg font-normal">/ 8k</span></p>
+</div>
+</div>
+</div>
+<!-- Main Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Revenue Chart (Large) -->
+<div class="lg:col-span-2 glass-panel rounded-xl p-6 border border-[#54453b]/50">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-white text-lg font-semibold">Revenue Trends</h4>
+<div class="flex gap-2">
+<button class="text-xs font-medium text-white bg-primary px-3 py-1 rounded-md">Daily</button>
+<button class="text-xs font-medium text-[#b9a89d] hover:bg-[#392f28] px-3 py-1 rounded-md transition-colors">Weekly</button>
+<button class="text-xs font-medium text-[#b9a89d] hover:bg-[#392f28] px-3 py-1 rounded-md transition-colors">Monthly</button>
+</div>
+</div>
+<!-- Mock Chart Container -->
+<div class="relative h-[300px] w-full flex items-end justify-between px-2 gap-2 border-b border-[#392f28] pb-2">
+<!-- Y Axis Labels -->
+<div class="absolute left-0 top-0 bottom-0 -ml-8 flex flex-col justify-between text-xs text-[#b9a89d]">
+<span>$5k</span>
+<span>$4k</span>
+<span>$3k</span>
+<span>$2k</span>
+<span>$1k</span>
+<span>$0</span>
+</div>
+<!-- Chart Bars/Lines representation using CSS gradients -->
+<div class="w-full h-[30%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-[#181411] text-white text-xs px-2 py-1 rounded border border-[#54453b]">$1.5k</div>
+</div>
+<div class="w-full h-[45%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-[#181411] text-white text-xs px-2 py-1 rounded border border-[#54453b]">$2.2k</div>
+</div>
+<div class="w-full h-[35%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-[#181411] text-white text-xs px-2 py-1 rounded border border-[#54453b]">$1.8k</div>
+</div>
+<div class="w-full h-[60%] bg-gradient-to-t from-primary/10 to-primary/60 rounded-t-sm relative group border-t-2 border-primary">
+<div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-[#181411] text-white text-xs px-2 py-1 rounded border border-[#54453b]">$3.0k</div>
+</div>
+<div class="w-full h-[50%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group"></div>
+<div class="w-full h-[75%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group"></div>
+<div class="w-full h-[65%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group"></div>
+<div class="w-full h-[85%] bg-gradient-to-t from-primary/10 to-primary/80 rounded-t-sm relative group"></div>
+<div class="w-full h-[70%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group"></div>
+<div class="w-full h-[55%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group"></div>
+<div class="w-full h-[90%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group"></div>
+<div class="w-full h-[80%] bg-gradient-to-t from-primary/10 to-primary/40 rounded-t-sm relative group"></div>
+</div>
+<div class="flex justify-between mt-2 px-2 text-xs text-[#b9a89d]">
+<span>01 May</span>
+<span>05 May</span>
+<span>10 May</span>
+<span>15 May</span>
+<span>20 May</span>
+<span>25 May</span>
+<span>30 May</span>
+</div>
+</div>
+<!-- Revenue Breakdown Donut -->
+<div class="lg:col-span-1 glass-panel rounded-xl p-6 border border-[#54453b]/50 flex flex-col">
+<h4 class="text-white text-lg font-semibold mb-6">Source Breakdown</h4>
+<div class="flex-1 flex flex-col items-center justify-center">
+<!-- CSS Donut Chart -->
+<div class="relative w-48 h-48 rounded-full" style="background: conic-gradient(#bd580f 0deg 220deg, #54453b 220deg 300deg, #b9a89d 300deg 360deg);">
+<div class="absolute inset-4 bg-[#251d18] rounded-full flex items-center justify-center flex-col shadow-inner">
+<span class="text-[#b9a89d] text-sm">Total</span>
+<span class="text-white text-2xl font-bold">$12.4k</span>
+</div>
+</div>
+</div>
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-[#b9a89d]">Coin Packs</span>
+</div>
+<span class="text-white font-medium">61%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#54453b]"></div>
+<span class="text-[#b9a89d]">Subscriptions</span>
+</div>
+<span class="text-white font-medium">22%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-[#b9a89d]"></div>
+<span class="text-[#b9a89d]">Events</span>
+</div>
+<span class="text-white font-medium">17%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions Table -->
+<div class="glass-panel rounded-xl border border-[#54453b]/50 overflow-hidden">
+<div class="flex items-center justify-between p-6 border-b border-[#392f28]">
+<h4 class="text-white text-lg font-semibold">Recent Transactions</h4>
+<a class="text-primary text-sm font-medium hover:text-primary-hover flex items-center gap-1" href="#">
+                                View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#2d241e]">
+<tr>
+<th class="py-3 px-6 text-xs font-semibold text-[#b9a89d] uppercase tracking-wider">Transaction ID</th>
+<th class="py-3 px-6 text-xs font-semibold text-[#b9a89d] uppercase tracking-wider">User</th>
+<th class="py-3 px-6 text-xs font-semibold text-[#b9a89d] uppercase tracking-wider">Date</th>
+<th class="py-3 px-6 text-xs font-semibold text-[#b9a89d] uppercase tracking-wider">Type</th>
+<th class="py-3 px-6 text-xs font-semibold text-[#b9a89d] uppercase tracking-wider">Amount</th>
+<th class="py-3 px-6 text-xs font-semibold text-[#b9a89d] uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#392f28]">
+<tr class="hover:bg-[#392f28]/50 transition-colors">
+<td class="py-4 px-6 text-sm text-[#b9a89d] font-mono">#TRX-9921</td>
+<td class="py-4 px-6 text-sm text-white font-medium flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cover bg-center" data-alt="User Avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUfH5-Kl-lHAuN0Barp95-fPaM2Bs9pZIAS_FfwEi2kQ5MEY3ltloIpPnyD3C07jldq064CupVSOVIi5hBeKgPdd2RvO-b8MKzZUP9lSgbYKnieloXQEUON3P2zSS2xPNCxu4mDk60nr9aoyxoFaW_O2Nu8sYXkQtNYZPEldTinnyi29uq_e8ojr0V3IpAzTA9U348ijEilqpd7YnceIqWTFMgwj2R3GPk1HS-6s2GEqHoIxfQAN-RTwuIM0DJCyDGR1PgBZTq6tE")'></div>
+                                            Sarah J.
+                                        </td>
+<td class="py-4 px-6 text-sm text-[#b9a89d]">May 24, 2024</td>
+<td class="py-4 px-6 text-sm text-white">Coin Pack (Large)</td>
+<td class="py-4 px-6 text-sm font-bold text-white">$49.99</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-[#0bda16]/10 px-2 py-1 text-xs font-medium text-[#0bda16] ring-1 ring-inset ring-[#0bda16]/20">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-[#392f28]/50 transition-colors">
+<td class="py-4 px-6 text-sm text-[#b9a89d] font-mono">#TRX-9920</td>
+<td class="py-4 px-6 text-sm text-white font-medium flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cover bg-center" data-alt="User Avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCk9JIpW1hC8-25iu-5jnsYUeOLepmrcSOhAhhNqKJJ9P1EU3wswN-4QCE2c4nIddjtu51fusNlQcVn2xwvGzghLPmv8zWOmI-F9wOfW2OoQlV7dzLY8YqzqWlw0Ai1n3AtU8MdsUu0hdNuDX5l7GRUbvlsPljq9jRL-vFZGR0u9QJz2kN_Bdy0aYVuHhhhA7LThdP076td7zYcj0JvnO6BCURUZPiMKjxBq13wEaq2949EWh6YQmAaRbyxRTmY_Ig8xO3xfl5P018")'></div>
+                                            Michael Chen
+                                        </td>
+<td class="py-4 px-6 text-sm text-[#b9a89d]">May 24, 2024</td>
+<td class="py-4 px-6 text-sm text-white">Subscription (Monthly)</td>
+<td class="py-4 px-6 text-sm font-bold text-white">$9.99</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-[#0bda16]/10 px-2 py-1 text-xs font-medium text-[#0bda16] ring-1 ring-inset ring-[#0bda16]/20">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-[#392f28]/50 transition-colors">
+<td class="py-4 px-6 text-sm text-[#b9a89d] font-mono">#TRX-9919</td>
+<td class="py-4 px-6 text-sm text-white font-medium flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xs font-bold">ED</div>
+                                            Emma Davis
+                                        </td>
+<td class="py-4 px-6 text-sm text-[#b9a89d]">May 23, 2024</td>
+<td class="py-4 px-6 text-sm text-white">Point Redemption</td>
+<td class="py-4 px-6 text-sm font-bold text-white">- $5.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-yellow-400/10 px-2 py-1 text-xs font-medium text-yellow-400 ring-1 ring-inset ring-yellow-400/20">Pending</span>
+</td>
+</tr>
+<tr class="hover:bg-[#392f28]/50 transition-colors">
+<td class="py-4 px-6 text-sm text-[#b9a89d] font-mono">#TRX-9918</td>
+<td class="py-4 px-6 text-sm text-white font-medium flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cover bg-center" data-alt="User Avatar 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBTFMM6-Y9qDLMsO11DuHQWodqamI7Pi6TS60OECCf5WUaz62vUS8oLzRB0EXJdeu04N7VtxhhSNphltwaZBSojg4EqUCRdWMpkDrjcqpRg8Rsg3iG65Gh72KSCntO9yNxdgg2EW2al3HA5CUFPz-0QgZwrie64zYG99s2qPOBUNFRjMAnRaqKy5mRrYr2YHI2AhAWH_ZUi19Hy3B_NeVrrprsAa7DiYP36uEovu0g_JOkHgZip83mezCdfNxkZJpOyhYrRo6VbtuI")'></div>
+                                            Robert Fox
+                                        </td>
+<td class="py-4 px-6 text-sm text-[#b9a89d]">May 23, 2024</td>
+<td class="py-4 px-6 text-sm text-white">Coin Pack (Small)</td>
+<td class="py-4 px-6 text-sm font-bold text-white">$4.99</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 rounded-full bg-[#fa3f38]/10 px-2 py-1 text-xs font-medium text-[#fa3f38] ring-1 ring-inset ring-[#fa3f38]/20">Failed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="mt-8 text-center text-[#b9a89d] text-xs pb-4">
+                    © 2024 UJE Reading Admin Panel. All rights reserved.
+                </div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Content Approval Queue - UJE Admin</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d06d11",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910", // Coffee brown base
+                        "surface-dark": "#2c2219", // Slightly lighter coffee
+                        "surface-glass": "rgba(44, 34, 25, 0.7)",
+                        "coffee-border": "#4a3b32",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'coffee-gradient': 'linear-gradient(to bottom right, #221910, #1a120b)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(44, 34, 25, 0.5); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a3b32; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d06d11; 
+        }
+        
+        .glass-panel {
+            background: rgba(44, 34, 25, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: rgba(57, 48, 40, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Modal Toggle Logic */
+        #review-modal-toggle:checked ~ #review-modal {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden selection:bg-primary selection:text-white">
+<!-- Modal Toggle State (Hidden Checkbox) -->
+<input class="peer hidden" id="review-modal-toggle" type="checkbox"/>
+<div class="flex h-screen w-full relative">
+<!-- Side Navigation -->
+<aside class="hidden md:flex flex-col w-72 bg-surface-dark/95 border-r border-coffee-border h-full flex-shrink-0 z-20">
+<div class="p-6 pb-2">
+<div class="flex items-center gap-3 mb-8">
+<div class="size-10 rounded-xl bg-gradient-to-br from-primary to-[#8a480b] flex items-center justify-center text-white font-bold shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold leading-tight">UJE Reading</h1>
+<p class="text-[#b9aa9d] text-xs font-medium uppercase tracking-wider">Admin Panel</p>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#b9aa9d] hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/15 text-primary border border-primary/10">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">check_circle</span>
+<span class="font-bold">Approval Queue</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#b9aa9d] hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">library_books</span>
+<span class="font-medium">Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#b9aa9d] hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">group</span>
+<span class="font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#b9aa9d] hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">flag</span>
+<span class="font-medium">Reports</span>
+</a>
+</div>
+</div>
+<div class="mt-auto p-6 border-t border-coffee-border">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#b9aa9d] hover:text-white hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+<div class="flex items-center gap-3 mt-4 pt-4 border-t border-white/5 px-3">
+<div class="size-8 rounded-full bg-cover bg-center ring-2 ring-white/10" data-alt="Profile picture of admin user" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAurXKLKRBDmpY3RezibSc3dk2vEMI49XDxy-TY6IOOfYM-1zeE6JIWGmbMDohFRCH7U3BNU9ByXVLAiu0vNExu1imAvJjrVzQu8DNSHuQQ2QUVs9ne-UNyVlyTDJjUwZjq4mpe3iudYdMwnp3WQPuyOC7VeOkoVpIUhmsSS1urGjvHBYzkwKz8MBoBtE_Qza2dKAArn3KlTcu6ZR9VZ-EL7r3hmPAOF2TDsPr-w5bck5n1egzTHT1rubSxuClGtgCCvWJlnNARCw0');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Admin User</span>
+<span class="text-xs text-[#b9aa9d]">admin@uje.com</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-coffee-gradient relative z-10">
+<!-- Top Header -->
+<header class="h-16 border-b border-coffee-border glass-panel flex items-center justify-between px-6 sticky top-0 z-30">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden text-white mr-4">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search -->
+<div class="relative max-w-md w-full hidden sm:block">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#b9aa9d]">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-coffee-border rounded-lg leading-5 bg-background-dark/50 text-white placeholder-[#b9aa9d] focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-all" placeholder="Search title, author, or ISBN..." type="text"/>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-[#b9aa9d] hover:text-white transition-colors rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 block h-2 w-2 rounded-full bg-primary ring-2 ring-[#221910]"></span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all text-sm font-medium">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>New Entry</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="flex-1 overflow-x-hidden overflow-y-auto p-6 scroll-smooth">
+<!-- Breadcrumbs & Heading -->
+<div class="flex flex-col gap-6 mb-8 max-w-[1400px] mx-auto">
+<div>
+<nav class="flex text-sm font-medium text-[#b9aa9d] mb-2">
+<a class="hover:text-white transition-colors" href="#">Dashboard</a>
+<span class="mx-2">/</span>
+<span class="text-primary">Content Approval</span>
+</nav>
+<h2 class="text-3xl font-black text-white tracking-tight">Content Approval Queue</h2>
+<p class="text-[#b9aa9d] mt-1">Manage, review, and publish book submissions from authors.</p>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="glass-card p-5 rounded-xl flex items-center justify-between group hover:border-primary/30 transition-all">
+<div>
+<p class="text-[#b9aa9d] text-sm font-medium">Pending Review</p>
+<p class="text-3xl font-bold text-white mt-1 group-hover:text-primary transition-colors">12</p>
+</div>
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl flex items-center justify-between group hover:border-green-500/30 transition-all">
+<div>
+<p class="text-[#b9aa9d] text-sm font-medium">Approved Today</p>
+<p class="text-3xl font-bold text-white mt-1 group-hover:text-green-400 transition-colors">5</p>
+</div>
+<div class="size-12 rounded-lg bg-green-500/20 flex items-center justify-center text-green-500">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl flex items-center justify-between group hover:border-red-500/30 transition-all">
+<div>
+<p class="text-[#b9aa9d] text-sm font-medium">Rejected Today</p>
+<p class="text-3xl font-bold text-white mt-1 group-hover:text-red-400 transition-colors">2</p>
+</div>
+<div class="size-12 rounded-lg bg-red-500/20 flex items-center justify-center text-red-500">
+<span class="material-symbols-outlined">cancel</span>
+</div>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-3 pb-2 border-b border-white/5">
+<button class="px-4 py-2 rounded-lg bg-white/10 text-white font-medium text-sm hover:bg-white/20 transition-colors">All Genres</button>
+<button class="px-4 py-2 rounded-lg bg-transparent text-[#b9aa9d] font-medium text-sm hover:bg-white/5 hover:text-white transition-colors border border-transparent hover:border-white/10">Fantasy</button>
+<button class="px-4 py-2 rounded-lg bg-transparent text-[#b9aa9d] font-medium text-sm hover:bg-white/5 hover:text-white transition-colors border border-transparent hover:border-white/10">Romance</button>
+<button class="px-4 py-2 rounded-lg bg-transparent text-[#b9aa9d] font-medium text-sm hover:bg-white/5 hover:text-white transition-colors border border-transparent hover:border-white/10">Sci-Fi</button>
+<div class="ml-auto flex items-center gap-2 text-sm text-[#b9aa9d]">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+<span>Sort by Date</span>
+</div>
+</div>
+<!-- Kanban Board -->
+<div class="flex gap-6 overflow-x-auto pb-4 items-start min-h-[600px]">
+<!-- Column: Pending -->
+<div class="flex flex-col w-full min-w-[320px] max-w-[400px] glass-panel rounded-xl p-4 h-full">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary"></div>
+<h3 class="font-bold text-white">Pending</h3>
+</div>
+<span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded-md">12</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[700px] pr-1">
+<!-- Card 1 (Trigger for Modal) -->
+<label class="group relative flex gap-3 p-3 rounded-lg bg-[#2f251e] border border-white/5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition-all cursor-pointer" for="review-modal-toggle">
+<div class="relative w-16 h-24 flex-shrink-0 overflow-hidden rounded shadow-sm">
+<img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" data-alt="Cover of the book The Forgotten Realm showing a mystical forest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa0m7wA5KX43wG6jDe1LaL6Ioc8Pnr5j_QYjPm3ylrfcTg39e_vtWl6zDz2_GUWYHpouhNo1LkF2DnH1WtmKjyXRv2mjqHq7ldHhrEhr6XhoJRrybVqVxVQvvOOW-dD1cQVBTePWz1JJ1t1va1XlkkRuTexGc8WqCKgMQ4k6qi2fJautOhmmtd5PgHUtY6ihC8Oenf7FuMu_OPtr6---YHWK8JbtS8ihz00mCmN4UqpmSVBgYhwn_2DMSRCtuDyh5nwfWduIz_i4A"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-sm truncate pr-2">The Forgotten Realm</h4>
+<span class="text-[10px] bg-white/10 text-[#b9aa9d] px-1.5 py-0.5 rounded">Fantasy</span>
+</div>
+<p class="text-[#b9aa9d] text-xs mt-0.5">by Elena Writes</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-[10px] text-[#b9aa9d] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> 2h ago
+                                            </span>
+<span class="text-xs text-primary font-medium underline opacity-0 group-hover:opacity-100 transition-opacity">Review</span>
+</div>
+</div>
+</label>
+<!-- Card 2 -->
+<div class="group relative flex gap-3 p-3 rounded-lg bg-[#2f251e] border border-white/5 hover:border-primary/50 transition-all cursor-pointer">
+<div class="relative w-16 h-24 flex-shrink-0 overflow-hidden rounded shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Cover of the book Silent Echoes, abstract dark design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkYoyj_w3fvM6Jxk2EgDtZAdjpVG6GmVBYrk6reg4aYnkpIwRshSZOh6DnOmWaiRFPv9pqNT25Vj7ujcTiRwVpdxCX4AIbWq8JGmUiqPByMBidzGGhqJpW6gAWE4hJsRDd2XeR-kPBLk8Ext7sFkyBxe2-GsrPyHvpxGIlIEGPv1eejgf-qXYsWVSw-7HkBAeAehS0dJXGNST2167rwctuktMd0X8OcOMZMUK5XNoQfsedH8SVAQ2OntvYcu8BKfWsPneP9O4KQjs"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-sm truncate pr-2">Silent Echoes</h4>
+<span class="text-[10px] bg-white/10 text-[#b9aa9d] px-1.5 py-0.5 rounded">Thriller</span>
+</div>
+<p class="text-[#b9aa9d] text-xs mt-0.5">by M. Johnson</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-[10px] text-[#b9aa9d] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> 5h ago
+                                            </span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative flex gap-3 p-3 rounded-lg bg-[#2f251e] border border-white/5 hover:border-primary/50 transition-all cursor-pointer opacity-75 hover:opacity-100">
+<div class="relative w-16 h-24 flex-shrink-0 overflow-hidden rounded shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Cover of the book Learning Laravel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFbh7uh93M_S7pEXM4bqmTFAayEMnqGLIQzY-oEE5sF80Wm074_Ozxn30SAYZ5DcD0MeYT3UxPgm19G9eANbLYlMDPnsEYO-BNbID_CAGS_v0QwB25UhvVvJP-mNQFuQ9ZDI3EwvzMar9iE1lqPqu301pOer2SfcBvXcU5sdplkNasGd4kCSkUhwucYqfVQwZTXineJrPTr_oRt55pFQo22Hpr9wLHhHLKhtrXGApo2C6GtBCcQy5EiIMXHjQob0TsJduv2qWbbyA"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-sm truncate pr-2">Modern PHP</h4>
+<span class="text-[10px] bg-white/10 text-[#b9aa9d] px-1.5 py-0.5 rounded">Tech</span>
+</div>
+<p class="text-[#b9aa9d] text-xs mt-0.5">by TechGuru</p>
+<div class="mt-auto flex items-center justify-between">
+<span class="text-[10px] text-[#b9aa9d] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> 1d ago
+                                            </span>
+<span class="text-[10px] text-yellow-500 flex items-center gap-1 bg-yellow-500/10 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[12px]">flag</span> Flagged
+                                            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Approved -->
+<div class="flex flex-col w-full min-w-[320px] max-w-[400px] glass-panel rounded-xl p-4 h-full border-t-4 border-t-green-500/50">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-green-500"></div>
+<h3 class="font-bold text-white">Approved</h3>
+</div>
+<span class="bg-green-500/20 text-green-500 text-xs font-bold px-2 py-1 rounded-md">5</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[700px] pr-1">
+<div class="group relative flex gap-3 p-3 rounded-lg bg-[#2f251e] border border-white/5 hover:border-green-500/30 transition-all cursor-pointer">
+<div class="relative w-16 h-24 flex-shrink-0 overflow-hidden rounded shadow-sm grayscale group-hover:grayscale-0 transition-all">
+<img class="w-full h-full object-cover" data-alt="Cover of the book Cosmic Dust" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEFvzR36iumEuNgnpUXQEStX1sKzhDDsLGEKWlm2ZfhnQuugaTvZwyRj4-30pZ6PSq3ITnS61QGCxD3Cswtf6tQevtIFJfyI81Q6b_CEpN45fc23Y_UJ1Zzf8RNH_EYfPW5Bl1gx2ohAOd8tnOYXQQaxDJtrQt11IRv1JQ4VETkg7JwzkcVA88ZUK7QGYj8CGHp5jF0HKgUj3PzqEdpvSYyujUySQ5nMKwvNUVbpB9ug_iRR2WJf-m1u6tJRLoPEnnihiaBhnWrUQ"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-white font-bold text-sm truncate pr-2">Cosmic Dust</h4>
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+</div>
+<p class="text-[#b9aa9d] text-xs mt-0.5">by StarWalker</p>
+<div class="mt-auto">
+<span class="text-[10px] text-green-400">Published 3h ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Rejected -->
+<div class="flex flex-col w-full min-w-[320px] max-w-[400px] glass-panel rounded-xl p-4 h-full border-t-4 border-t-red-500/50">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-red-500"></div>
+<h3 class="font-bold text-white">Rejected</h3>
+</div>
+<span class="bg-red-500/20 text-red-500 text-xs font-bold px-2 py-1 rounded-md">2</span>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto max-h-[700px] pr-1">
+<div class="group relative flex gap-3 p-3 rounded-lg bg-[#2f251e]/50 border border-white/5 hover:border-red-500/30 transition-all cursor-pointer">
+<div class="relative w-16 h-24 flex-shrink-0 overflow-hidden rounded shadow-sm opacity-50">
+<img class="w-full h-full object-cover" data-alt="Cover of the book Dark Matter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmDzjLF5cCulCxmK0De-sD5ow-p6aj4T5gnuiKTPqT4tcBRR94mVu5BRvt7A8Y9G_LTd6Qp07l--wjWC1fk1FJXrZ-kAkOxrK2ahDYgxNBfvkzJ33Nkjr7KsiTlrAetGaJgDvQyZr9TvCOFfoxul9eVGAewK4hdNTktT2R2RtcYaSlhkQDwWiRBN7quD0SY4P7hyYnmNeUendfzjfiT5IH6vQphPJXs6rlcDBIUcSajdENgr7lsfQVQlQg3FOTzjWWIohdlrwam3I"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-white/60 font-bold text-sm truncate pr-2 line-through">Dark Matter</h4>
+<span class="material-symbols-outlined text-red-500 text-sm">cancel</span>
+</div>
+<p class="text-[#b9aa9d]/60 text-xs mt-0.5">by Unknown</p>
+<div class="mt-auto">
+<p class="text-[10px] text-red-400 bg-red-500/10 p-1 rounded mt-1">Reason: Copyright infringement</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Review Modal Overlay -->
+<!-- This modal appears when the checkbox #review-modal-toggle is checked -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" id="review-modal">
+<div class="w-full max-w-5xl bg-[#1e1713] rounded-2xl shadow-2xl border border-coffee-border flex flex-col md:flex-row max-h-[90vh] overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+<!-- Left: Book Visuals -->
+<div class="w-full md:w-[350px] bg-[#16100c] p-8 flex flex-col items-center border-b md:border-b-0 md:border-r border-coffee-border overflow-y-auto shrink-0">
+<div class="w-48 aspect-[2/3] rounded-lg shadow-2xl mb-6 relative group overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Large cover of The Forgotten Realm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp34e5leX0NYQUrEAHSe-kHhQ9MMHzQqRzjVNzkkMSDYkuB-nrQUIwUM-_5FV3tQdaV5lT2hbnNL3uz_uK1hBHbHRXP25cSe9f7MC8xmDeejpOHoDJyaZCdo4emetZP3M0gz6cXd5uoPex3SrGpnIhitbgYd0RhwOdfRm-Tqgu7XXcyy55A2DMkElMmCxeUI8PQSE35eZ3nOpZOoqti8Q0Art6at9RaW0FoREHQRj_ZZnczceyYgMBVOAu8vmX97nkF1KI__RxIfo"/>
+<div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-white text-3xl">visibility</span>
+</div>
+</div>
+<h2 class="text-2xl font-bold text-white text-center leading-tight">The Forgotten Realm</h2>
+<p class="text-primary font-medium mt-1">Elena Writes</p>
+<div class="w-full mt-6 space-y-4">
+<div class="flex justify-between py-2 border-b border-white/5 text-sm">
+<span class="text-[#b9aa9d]">Genre</span>
+<span class="text-white">Fantasy</span>
+</div>
+<div class="flex justify-between py-2 border-b border-white/5 text-sm">
+<span class="text-[#b9aa9d]">Type</span>
+<span class="text-white">Web Novel</span>
+</div>
+<div class="flex justify-between py-2 border-b border-white/5 text-sm">
+<span class="text-[#b9aa9d]">Chapters</span>
+<span class="text-white">42</span>
+</div>
+<div class="flex justify-between py-2 border-b border-white/5 text-sm">
+<span class="text-[#b9aa9d]">Submitted</span>
+<span class="text-white">Oct 24, 2023</span>
+</div>
+</div>
+<div class="mt-8 w-full bg-[#2a221b] p-4 rounded-lg border border-red-500/20">
+<div class="flex items-center gap-2 text-red-400 text-sm font-bold mb-2">
+<span class="material-symbols-outlined text-lg">flag</span>
+<span>Auto-Flags</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="text-xs bg-red-500/10 text-red-300 px-2 py-1 rounded">Mild Violence</span>
+<span class="text-xs bg-yellow-500/10 text-yellow-300 px-2 py-1 rounded">Language</span>
+</div>
+</div>
+</div>
+<!-- Right: Review Controls -->
+<div class="flex-1 flex flex-col bg-[#1e1713] overflow-hidden">
+<!-- Modal Header -->
+<div class="h-16 border-b border-coffee-border flex items-center justify-between px-6 bg-[#2a221b]/50">
+<h3 class="text-lg font-bold text-white">Content Review</h3>
+<label class="cursor-pointer p-2 hover:bg-white/10 rounded-full text-[#b9aa9d] hover:text-white transition-colors" for="review-modal-toggle">
+<span class="material-symbols-outlined">close</span>
+</label>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<!-- Synopsis -->
+<div>
+<h4 class="text-sm uppercase tracking-wider text-[#b9aa9d] font-bold mb-3">Synopsis</h4>
+<p class="text-gray-300 leading-relaxed text-sm">
+                            In a world where magic has been outlawed for centuries, a young orphan discovers an ancient artifact that could restore the balance of power or destroy everything she holds dear. Hunted by the Emperor's elite guards, she must navigate a treacherous landscape of political intrigue and dark sorcery.
+                        </p>
+</div>
+<!-- Chapter Preview -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-sm uppercase tracking-wider text-[#b9aa9d] font-bold">Chapter Preview</h4>
+<select class="bg-[#2a221b] border border-coffee-border text-white text-xs rounded px-2 py-1 outline-none">
+<option>Chapter 1: The Awakening</option>
+<option>Chapter 2: The Chase</option>
+<option>Chapter 3: The Sanctuary</option>
+</select>
+</div>
+<div class="bg-[#f8f7f6] dark:bg-[#16100c] p-6 rounded-lg border border-coffee-border h-64 overflow-y-auto font-serif text-gray-300 leading-7 text-base shadow-inner">
+<p class="mb-4">The rain lashed against the cobblestone streets, washing away the grime of the lower city but doing little to cleanse the corruption that seeped from the palace walls.</p>
+<p class="mb-4">Elara pulled her hood tighter, clutching the package beneath her cloak. "Just three more blocks," she whispered to herself, her breath misting in the frigid air.</p>
+<p>Suddenly, a shadow detached itself from the alleyway ahead. Armor clinked softly—the sound of the Emperor's Hounds.</p>
+</div>
+</div>
+<!-- Rejection Reason (Conditional) -->
+<div>
+<h4 class="text-sm uppercase tracking-wider text-[#b9aa9d] font-bold mb-3">Decision Notes</h4>
+<textarea class="w-full bg-[#2a221b] border border-coffee-border rounded-lg p-3 text-white placeholder-[#b9aa9d]/50 focus:border-primary focus:ring-1 focus:ring-primary outline-none text-sm min-h-[100px]" placeholder="Add notes for the author if rejecting, or internal notes for approval..."></textarea>
+</div>
+</div>
+<!-- Modal Footer Actions -->
+<div class="p-6 border-t border-coffee-border bg-[#221910] flex justify-end gap-4">
+<label class="px-5 py-2.5 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors font-medium cursor-pointer text-sm" for="review-modal-toggle">
+                        Reject Submission
+                    </label>
+<label class="px-5 py-2.5 rounded-lg bg-primary hover:bg-[#b05d0e] text-white font-bold shadow-lg shadow-primary/20 transition-all cursor-pointer text-sm flex items-center gap-2" for="review-modal-toggle">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+                        Approve &amp; Publish
+                    </label>
+</div>
+</div>
+</div>
+</div>
+</body></html>
